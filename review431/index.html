@@ -1,0 +1,34 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoomStudio · V0.43 ve V0.43.1</title>
+<style>
+*{box-sizing:border-box}body{background:#fbf2e5;color:#294843;font:16px/1.5 system-ui;margin:auto;padding:24px 16px 50px;max-width:1120px}h1{letter-spacing:-1.3px;line-height:1.15;margin:8px 0}small{letter-spacing:.13em;font-weight:700;color:#926044}p{max-width:780px}a{color:#416f68;font-weight:700}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{position:sticky;top:0;background:#fbf2e5;padding:14px 0;z-index:2}select{font:inherit;color:inherit;border:1px solid #91aa94;border-radius:12px;padding:10px;background:white;max-width:100%;min-width:0}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0;text-align:center}figcaption{font-weight:650;margin-bottom:10px}img{display:block;max-width:100%;height:auto;border-radius:12px;box-shadow:0 4px 20px #92604422;margin:auto}.palette{display:flex;height:10px;overflow:hidden;border-radius:6px;margin:24px 0 10px}.palette i{flex:1}#note{color:#695440;font-size:14px}footer{margin:18px 0 0;font-size:14px}
+@media(max-width:600px){body{font-size:14px;padding:15px 10px}section{gap:7px}nav{display:grid;grid-template-columns:1fr 1fr}select{width:100%;padding:10px 6px}}
+</style>
+<header><small>ROOMSTUDIO · TASARIM İNCELEMESİ</small><a href="../v43-1/">TEST 43.1 ↗</a></header>
+<h1>Önce ve sonra</h1>
+<p>Karşılaştırmak için ekranı ve cihaz boyutunu seçin. Görselleri tam boyutta açmak için üzerlerine dokunun.</p>
+<div class="palette" aria-hidden="true"></div>
+<nav><select id="screen" aria-label="Ekran"></select><select id="device" aria-label="Ekran boyutu"><option value="393">Telefon · 393 × 852</option><option value="768">Tablet · 768 × 1024</option></select></nav>
+<p id="note"></p><section></section>
+<footer>Chromium mobil emülasyonu · Örnek proje · Fiziksel cihaz kabulü yapılmadı.</footer>
+<script>
+const pages={'00-intro':'Açılış','01-home':'Başlangıç','02-rooms':'Oda tipi','03-measure':'Oda ölçüleri','04-geometry':'Oda geometrisi','05-tools':'Geometri araçları','07-model':'Model 01','06-items':'Mobilyalar ve eşyalar','08-all':'Tüm eşyalar','09-plan':'2D plan','10-menu':'Proje menüsü','11-discover':'Discover'};
+const picker=document.querySelector('#screen'),device=document.querySelector('#device');
+for(const [key,title] of Object.entries(pages))picker.add(new Option(title,key));
+for(const hex of ['416F68','91AA94','E99A42','BB7450','F3D5B5','FBF2E5','926044','294843'])document.querySelector('.palette').insertAdjacentHTML('beforeend','<i style="background:#'+hex+'"></i>');
+const q=new URLSearchParams(location.search);
+picker.value=Object.hasOwn(pages,q.get('page'))?q.get('page'):'02-rooms';
+device.value=q.get('size')==='768'?'768':'393';
+function render(){
+ const id=picker.value,area=document.querySelector('section');
+ area.replaceChildren();
+ document.querySelector('#note').textContent=['06-items','08-all'].includes(id)?'V0.43’teki bağımsız seçim adımı V0.43.1’de Model 01 içindeki panele taşındı.':'';
+ for(const [folder,version] of [['before','V0.43'],['after','V0.43.1']]){
+ const key=folder==='before'&&id==='08-all'?'06-items':id;
+ const src=folder+'/'+device.value+'/'+key+'.png';
+ area.insertAdjacentHTML('beforeend','<figure><figcaption>'+version+'</figcaption><a href="'+src+'"><img src="'+src+'" alt="'+version+' '+pages[key]+'"></a></figure>');
+ }
+ history.replaceState(null,'','?page='+id+'&size='+device.value);
+}
+picker.onchange=device.onchange=render;render();
+</script></html>

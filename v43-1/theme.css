@@ -1,0 +1,404 @@
+:root {
+  --petrol: #416f68;
+  --sage: #91aa94;
+  --orange: #e99a42;
+  --clay: #bb7450;
+  --peach: #f3d5b5;
+  --cream: #fbf2e5;
+  --wood: #926044;
+  --deep: #294843;
+  --paper: #fffaf3;
+  --leaf: #e5eddf;
+  --sand: #e7d5bf;
+  --accent: var(--petrol);
+  --ink: var(--deep);
+  --brand: var(--petrol);
+  --bg: var(--cream);
+  --muted: #56665c;
+  --line: var(--sand);
+  --panel: var(--paper);
+  --surface: var(--leaf);
+  --shadow: 0 8px 22px #92604412;
+}
+body,
+#intro,
+#wizard,
+#discover {
+  background: linear-gradient(155deg, var(--cream) 35%, #f7e4cd);
+}
+body {
+  min-height: 100dvh;
+}
+#appHeader,
+.wizard-card,
+.workspace,
+.discover-card,
+#projectMenuPanel,
+#sketchDrawer,
+#storageDialog {
+  background: var(--paper);
+  border-color: var(--sand);
+  color: var(--deep);
+}
+button {
+  background: var(--paper);
+  border-color: var(--sand);
+  border-radius: 12px;
+  color: var(--deep);
+}
+button:active:not(:disabled) {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--wood);
+  outline-offset: 2px;
+}
+#appHeader .version,
+.eyebrow,
+#wizardStep,
+.intro-brand strong,
+#roomLabel {
+  color: var(--wood);
+}
+#appHeader .version {
+  border-color: var(--peach);
+  background: var(--cream);
+}
+.head-actions button,
+#wizardBack,
+.guide-trigger,
+.view-tabs #resetView,
+#projectMenu,
+#editReset {
+  background: var(--peach);
+  color: var(--deep);
+  border-color: var(--peach);
+}
+.welcome-choice,
+.workspace,
+.wizard-card,
+.discover-card {
+  box-shadow: var(--shadow);
+}
+.welcome-choice {
+  border-color: var(--sand);
+  background: var(--paper);
+  border-left: 5px solid var(--sage);
+}
+#welcomeLoad {
+  border-left-color: var(--clay);
+}
+#welcomeFree {
+  border-left-color: var(--orange);
+}
+.welcome-choice.primary,
+#intro .intro-primary,
+.wizard-actions .primary,
+.view-tabs button.active,
+#editApply,
+#guideNext,
+#propertiesTool,
+#itemsPanel [aria-pressed="true"],
+#sketchBar button.active,
+#sketchDrawer button.active {
+  background: var(--petrol);
+  color: white;
+  border-color: var(--petrol);
+}
+.welcome-choice.primary {
+  border-left-color: var(--orange);
+}
+#welcome h2,
+#intro h1,
+#wizardTitle,
+.workspace h2 {
+  color: var(--deep);
+}
+#wizard:not(.sketch-full) .wizard-actions,
+#wizard.sketch-full .wizard-card,
+.workspace .model-tools {
+  background: var(--cream);
+  border-color: var(--sand);
+}
+.wizard-progress {
+  background: var(--sand);
+  height: 5px;
+}
+#wizardProgress {
+  background: linear-gradient(90deg, var(--clay), var(--orange));
+}
+#wizardShapes .shape-choice.active,
+#itemChoices label:has(:checked) {
+  background: var(--leaf);
+  border-color: var(--petrol);
+  box-shadow: inset 0 0 0 1px var(--petrol);
+}
+#roomTypes {
+  gap: 10px;
+  margin: 12px 0 0;
+}
+#roomTypes button {
+  padding: 0 0 9px;
+  gap: 2px;
+  overflow: hidden;
+  background: #fdf0df;
+  border-color: var(--sand);
+  color: var(--deep);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.roomArt {
+  display: block;
+  width: min(100%, clamp(80px, calc(25dvh - 102px), 144px));
+  aspect-ratio: 1;
+  background-image: url(rooms.webp);
+  background-size: 400% 200%;
+  mix-blend-mode: multiply;
+}
+#roomTypes button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--petrol);
+  border-color: var(--petrol);
+  background: #fae3c8;
+}
+#roomTypes [aria-pressed="true"]::after {
+  background: var(--petrol);
+  width: 23px;
+  line-height: 23px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+#roomTypes button[aria-pressed="true"] span {
+  font-weight: 750;
+}
+#wizard.sketch-full #sketchBar {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#sketchDrawer .edit-tools {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#sketchBar button {
+  padding: 4px;
+  font-size: 12px;
+}
+.workspace .model-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 9px;
+}
+.workspace .model-tools button {
+  font-weight: 650;
+  min-height: 46px;
+  min-width: 0;
+  white-space: normal;
+  font-size: 14px;
+  padding: 6px 9px;
+}
+#returnRoom {
+  background: var(--peach);
+  border-color: var(--peach);
+  color: var(--deep);
+}
+#propertiesTool svg {
+  display: none;
+}
+#itemsPanel,
+#storageDialog {
+  color: var(--deep);
+  background: var(--paper);
+  border: 1px solid var(--sand);
+  border-radius: 22px;
+  width: min(94vw, 510px);
+  max-height: 92dvh;
+  padding: 18px;
+  box-shadow: 0 16px 50px #29484340;
+  overscroll-behavior: contain;
+}
+#itemsPanel::backdrop,
+#storageDialog::backdrop {
+  background: #192f2cb0;
+}
+.panelHead,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panelHead {
+  position: sticky;
+  top: -18px;
+  background: var(--paper);
+  z-index: 1;
+  padding: 5px 0;
+}
+#closeItems {
+  width: 44px;
+  min-height: 44px;
+  font-size: 22px;
+  background: var(--cream);
+}
+#panelTitle {
+  font-size: 23px;
+  margin: 4px 0;
+}
+#itemsPanel p {
+  line-height: 1.45;
+  color: var(--muted);
+}
+.filters button {
+  min-height: 48px;
+  font-size: 13px;
+  flex: auto;
+  white-space: normal;
+  padding: 6px;
+}
+#itemChoices label {
+  border-color: var(--sand);
+  color: var(--deep);
+}
+#itemChoices input {
+  accent-color: var(--petrol);
+}
+#itemsPanel #chosen {
+  margin: 0;
+  background: var(--cream);
+  border-left: 4px solid var(--clay);
+  border-radius: 8px;
+  color: var(--deep);
+  padding: 12px;
+}
+@media (min-width: 700px) {
+  #wizard:not(.sketch-full) .wizard-card {
+    max-width: 920px;
+  }
+  #roomTypes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .roomArt {
+    width: min(98%, 194px);
+  }
+  #roomTypes button {
+    padding-bottom: 14px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 699px) {
+  #roomTypes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .workspace-top .workspace-actions {
+    justify-content: space-between;
+  }
+  .workspace-top h2 {
+    margin: 3px 0;
+  }
+  .workspace .model-tools button {
+    font-size: 13px;
+  }
+  .workspace-top .workspace-actions button {
+    padding: 5px;
+    font-size: 11px;
+  }
+  #appHeader .brand small {
+    font-size: 8px;
+  }
+}
+@media (max-width: 370px) {
+  #appHeader .brand small {
+    display: none;
+  }
+  #appHeader .brand h1 {
+    font-size: 16px;
+  }
+  #appHeader .version {
+    font-size: 9px;
+  }
+  #appHeader {
+    padding: 6px;
+    gap: 4px;
+  }
+  .head-actions button {
+    padding: 6px;
+  }
+  #sketchBar button {
+    font-size: 11px;
+    padding: 2px;
+  }
+  #roomTypes {
+    gap: 7px;
+  }
+  #roomTypes button {
+    font-size: 13px;
+    padding-bottom: 6px;
+  }
+  #itemsPanel {
+    padding: 12px;
+  }
+  .panelHead {
+    top: -12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #wizard.sketch-full #sketchBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace-top {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+  }
+  .workspace-top h2 {
+    font-size: 14px;
+  }
+  .workspace .model-tools {
+    padding: 4px 8px;
+  }
+  #appWorkspace .view-tabs {
+    padding: 4px 8px;
+  }
+  .workspace-top .workspace-actions button {
+    font-size: 11px;
+  }
+  #appHeader {
+    padding: 4px 8px;
+  }
+}
+#plan,#planImage{background:#fff!important}
+.roomArt{mix-blend-mode:normal;border-radius:12px}
+#roomTypes button[aria-pressed=true]{background:#fdf0df}
+#roomTypes button[aria-pressed=true] span{color:var(--deep);background:var(--peach);border-radius:20px;padding:1px 10px}
+#roomTypes button span{padding:1px 0}
+#intro .intro-hero{mix-blend-mode:normal;border-radius:24px}
+@media(max-height:620px) and (orientation:portrait){
+ #intro .intro-hero{max-height:29dvh}
+ #intro .intro-list{margin:8px 0}
+ #intro .intro-card{justify-content:flex-start}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #intro .intro-card{align-content:start;justify-content:start}
+ #intro .intro-brand{margin:0}
+ #intro .intro-list{margin:4px 0 8px}
+ #intro .intro-mark{flex-direction:row}
+ #intro .intro-mark svg{width:32px;height:32px}
+ #intro .intro-card h1{font-size:22px}
+ #appWorkspace{padding:4px 8px}
+ body:not(.focus-mode) #iso{height:clamp(125px,calc(100dvh - 228px),300px);min-height:0}
+ #itemsPanel{padding:8px 14px}
+ .panelHead{top:-8px}
+ #itemsPanel p{margin:5px 0;font-size:13px}
+ #panelTitle{font-size:18px}
+ #itemChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+ #itemChoices label{padding:5px;min-height:44px;font-size:12px}
+}
