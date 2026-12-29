@@ -1,6 +1,6 @@
-const CACHE = 'rsPreview41-shell-v41';
+const CACHE = 'rsPreview41-shell-v41-1';
 const DIGESTS = {
-  "index.html": "3ca5334475ef7b818e1a23a567f7465ee3576c563c2c49c4a1b85099089e610e",
+  "index.html": "037064bb9ebc36b52f5da3725a47328659ae059f261da89e2e52f1562db6ef9f",
   "manifest.webmanifest": "dbcd0aec1b2d515a27fccf1b178d518460ff577e55983dac8b8633109a9a0a72",
   "icon.svg": "8ae7337081cf5583ef4de4157841909f2c564874ea9c84cf477fd3758c52103b",
   "roomstudio-hero-v36.webp": "dccaf19f6cf0d7d656038b11a575d102998af7fe62f39cbdf3ce62dde492e943",

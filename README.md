@@ -1,7 +1,7 @@
-# RoomStudio TEST 41
+# RoomStudio TEST 41.1
 
-PR #1 — 3f7f1187546505fa0fdaa4bed9f516dbff6f603c temel alınan test kopyası.
-Üretim deposu ve PR dosyaları değiştirilmedi. Yalnız yapay test verileri kullanın.
+PR #1 — c16f567c6b6fd078538f116a74edbf2662e5ae77 temel alınan test kopyası.
+D03 yön değişimi düzeltmesi. Test kayıt anahtarları ve PWA kimliği korunur. Yalnız yapay test verileri kullanın.
 
 ## Depolama
 
@@ -15,7 +15,7 @@ Genel site verilerini temizlemeyin.
 - Proje ve Web Locks anahtarı rsPreview41.project, yedekler rsPreview41.project.backup.*
 - localStorage tercihleri rsPreview41.intro.v1.hide ve rsPreview41.discover.v1.seen
 - IndexedDB rsPreview41.saves
-- Cache Storage rsPreview41-shell-v41. Aktivasyonda başka cache listelenmez
+- Cache Storage rsPreview41-shell-v41-1. Aktivasyonda başka cache listelenmez
   veya silinmez. V0.40 temizleme önekiyle çakışmaz.
 - Worker yalnız göreli ./ kapsamında. Manifest kimliği, scope ve başlangıç
   adresi bu dizine aittir. Üretim yoluna yönlendirme yapılmaz.
