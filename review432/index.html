@@ -1,0 +1,18 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoomStudio · Model 01 karşılaştırması</title>
+<style>
+body{font:16px system-ui;color:#294843;background:#fbf2e5;margin:2vw;text-align:center}
+a{color:#416f68}select{font:inherit;color:inherit;background:white;border:1px solid #91aa94;padding:12px;border-radius:10px;margin:4px}
+main{display:flex;gap:2vw;justify-content:center}figure{margin:12px 0;max-width:46vw}img{max-width:100%;max-height:72vh;border-radius:10px;box-shadow:0 5px 24px #92604420}figcaption{margin:8px;font-weight:bold}
+</style>
+<h1>Model 01</h1><a href="../v43-2/">TEST 43.2’yi aç</a><p>Chromium · Aynı örnek oda · Büyütmek için görüntüye dokunun.</p>
+<select aria-label="Ekran boyutu"><option>393 × 852</option><option>852 × 393</option><option>768 × 1024</option><option>1024 × 768</option><option>320 × 568</option><option>568 × 320</option></select>
+<select aria-label="Görünüm"><option value="model">3D Görünüm</option><option value="menu">Proje menüsü</option><option value="full">Tam ekran</option><option value="plan">2D Plan</option></select>
+<main></main><script>
+const [size,view]=document.querySelectorAll('select');
+function render(){
+document.querySelector('main').innerHTML=['before','after'].map((side,i)=>{
+const url=side+'/'+parseInt(size.value)+'/'+view.value+'.png';
+return '<figure><figcaption>V0.43.'+(i+1)+'</figcaption><a href="'+url+'"><img alt="'+view.selectedOptions[0].text+' V0.43.'+(i+1)+'" src="'+url+'"></a></figure>'
+}).join('')}
+onchange=render;render()
+</script></html>
