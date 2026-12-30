@@ -1,0 +1,19 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoomStudio · TEST 44</title>
+<style>
+body{font:16px system-ui;color:#294843;background:#fbf2e5;margin:2vw;text-align:center}
+a{color:#416f68}select{font:inherit;color:inherit;background:white;border:1px solid #91aa94;padding:12px;border-radius:10px;margin:4px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;max-width:1200px;margin:auto}figure{margin:12px 0}img{max-width:100%;max-height:74vh;border-radius:10px;box-shadow:0 5px 24px #92604420}figcaption{margin:8px;font-weight:bold}
+</style>
+<h1>RoomStudio · TEST 44</h1><a href="../v44/">Önizlemeyi aç</a>
+<p>400 × 300 × 260 cm · 11,5 m² · Chromium</p>
+<select aria-label="Ekran boyutu"><option>393 × 852</option><option>852 × 393</option><option>768 × 1024</option><option>1024 × 768</option><option>320 × 568</option><option>568 × 320</option></select>
+<p>Görüntüyü büyütmek için dokunun.</p>
+<main></main><script>
+const size=document.querySelector('select');
+function render(){
+document.querySelector('main').innerHTML=Object.entries({plan:'2D Plan',model:'3D Model 01',editor:'Oda geometrisi',door:'Kapı ayarları'}).map(([id,label])=>{
+const url=parseInt(size.value)+'/'+id+'.png';
+return '<figure><figcaption>'+label+'</figcaption><a href="'+url+'"><img alt="'+label+'" src="'+url+'"></a></figure>'
+}).join('')}
+onchange=render;render()
+</script></html>
