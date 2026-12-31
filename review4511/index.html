@@ -1,0 +1,30 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoomStudio · Seri ekleme ve grup düzenleme</title>
+<style>
+body{margin:auto;max-width:1140px;padding:18px;font:16px system-ui;background:#fbf2e5;color:#294843}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+a{color:#416f68}select{padding:12px;border:1px solid #91aa94;border-radius:14px;font:inherit;color:inherit}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0;background:white;padding:10px;border-radius:12px;text-align:center}
+img{width:100%;max-height:78vh;object-fit:contain}figcaption{font-weight:600;margin-bottom:10px}
+@media(max-width:600px){section{grid-template-columns:1fr}}
+</style>
+<header><h1>Seri ekleme ve grup düzenleme · TEST 45.1.1</h1><a href="../v45-1-1/">Önizlemeyi aç</a></header>
+<p>Chromium mobil ekran benzetimi · 400 × 300 cm oda.  Görüntüyü büyütmek için dokunun.</p>
+<label>Ekran <select id="device"><option>393 × 852</option><option>852 × 393</option><option>768 × 1024</option><option>1024 × 768</option><option>320 × 568</option><option>568 × 320</option></select></label>
+<main></main>
+<script>
+const device=document.querySelector('select');
+function render(){
+ const w=parseInt(device.value);
+ const groups=[
+ ['Hızlı ekleme',['series','Seri ekleme'],['metrics','Grup ölçüleri']],
+ ['Renkler',['single','Tek dolap · Terracotta'],['paint','Grup · Petrol ve sıcak beyaz']],
+ ['Model 01',['room','Kesit görünümü'],['plan','Teknik plan']]];
+ document.querySelector('main').innerHTML=groups.map(([title,...items])=>'<h2>'+title+'</h2><section>'+items.map(([name,label])=>{
+ const src=w+'/'+name+'.png';
+ return '<figure><figcaption>'+label+'</figcaption><a href="'+src+'"><img loading="lazy" alt="'+label+'" src="'+src+'"></a></figure>';
+ }).join('')+'</section>').join('');
+}
+device.onchange=render;render();
+</script></html>
