@@ -1,0 +1,659 @@
+:root {
+  --petrol: #416f68;
+  --sage: #91aa94;
+  --orange: #e99a42;
+  --clay: #bb7450;
+  --peach: #f3d5b5;
+  --cream: #fbf2e5;
+  --wood: #926044;
+  --deep: #294843;
+  --paper: #fffaf3;
+  --leaf: #e5eddf;
+  --sand: #e7d5bf;
+  --accent: var(--petrol);
+  --ink: var(--deep);
+  --brand: var(--petrol);
+  --bg: var(--cream);
+  --muted: #56665c;
+  --line: var(--sand);
+  --panel: var(--paper);
+  --surface: var(--leaf);
+  --shadow: 0 8px 22px #92604412;
+}
+body,
+#intro,
+#wizard,
+#discover {
+  background: linear-gradient(155deg, var(--cream) 35%, #f7e4cd);
+}
+body {
+  min-height: 100dvh;
+}
+#appHeader,
+.wizard-card,
+.workspace,
+.discover-card,
+#projectMenuPanel,
+#sketchDrawer,
+#storageDialog {
+  background: var(--paper);
+  border-color: var(--sand);
+  color: var(--deep);
+}
+button {
+  background: var(--paper);
+  border-color: var(--sand);
+  border-radius: 12px;
+  color: var(--deep);
+}
+button:active:not(:disabled) {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--wood);
+  outline-offset: 2px;
+}
+#appHeader .version,
+.eyebrow,
+#wizardStep,
+.intro-brand strong,
+#roomLabel {
+  color: var(--wood);
+}
+#appHeader .version {
+  border-color: var(--peach);
+  background: var(--cream);
+}
+.head-actions button,
+#wizardBack,
+.guide-trigger,
+.view-tabs #resetView,
+#projectMenu,
+#editReset {
+  background: var(--peach);
+  color: var(--deep);
+  border-color: var(--peach);
+}
+.welcome-choice,
+.workspace,
+.wizard-card,
+.discover-card {
+  box-shadow: var(--shadow);
+}
+.welcome-choice {
+  border-color: var(--sand);
+  background: var(--paper);
+  border-left: 5px solid var(--sage);
+}
+#welcomeLoad {
+  border-left-color: var(--clay);
+}
+#welcomeFree {
+  border-left-color: var(--orange);
+}
+.welcome-choice.primary,
+#intro .intro-primary,
+.wizard-actions .primary,
+.view-tabs button.active,
+#editApply,
+#guideNext,
+#propertiesTool,
+#itemsPanel [aria-pressed="true"],
+#sketchBar button.active,
+#sketchDrawer button.active {
+  background: var(--petrol);
+  color: white;
+  border-color: var(--petrol);
+}
+.welcome-choice.primary {
+  border-left-color: var(--orange);
+}
+#welcome h2,
+#intro h1,
+#wizardTitle,
+.workspace h2 {
+  color: var(--deep);
+}
+#wizard:not(.sketch-full) .wizard-actions,
+#wizard.sketch-full .wizard-card,
+.workspace .model-tools {
+  background: var(--cream);
+  border-color: var(--sand);
+}
+.wizard-progress {
+  background: var(--sand);
+  height: 5px;
+}
+#wizardProgress {
+  background: linear-gradient(90deg, var(--clay), var(--orange));
+}
+#wizardShapes .shape-choice.active,
+#itemChoices label:has(:checked) {
+  background: var(--leaf);
+  border-color: var(--petrol);
+  box-shadow: inset 0 0 0 1px var(--petrol);
+}
+#roomTypes {
+  gap: 10px;
+  margin: 12px 0 0;
+}
+#roomTypes button {
+  padding: 0 0 9px;
+  gap: 2px;
+  overflow: hidden;
+  background: #fdf0df;
+  border-color: var(--sand);
+  color: var(--deep);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.roomArt {
+  display: block;
+  width: min(100%, clamp(80px, calc(25dvh - 102px), 144px));
+  aspect-ratio: 1;
+  background-image: url(rooms.webp);
+  background-size: 400% 200%;
+  mix-blend-mode: multiply;
+}
+#roomTypes button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--petrol);
+  border-color: var(--petrol);
+  background: #fae3c8;
+}
+#roomTypes [aria-pressed="true"]::after {
+  background: var(--petrol);
+  width: 23px;
+  line-height: 23px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+#roomTypes button[aria-pressed="true"] span {
+  font-weight: 750;
+}
+#wizard.sketch-full #sketchBar {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#sketchDrawer .edit-tools {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#sketchBar button {
+  padding: 4px;
+  font-size: 12px;
+}
+.workspace .model-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 9px;
+}
+.workspace .model-tools button {
+  font-weight: 650;
+  min-height: 46px;
+  min-width: 0;
+  white-space: normal;
+  font-size: 14px;
+  padding: 6px 9px;
+}
+#returnRoom {
+  background: var(--peach);
+  border-color: var(--peach);
+  color: var(--deep);
+}
+#propertiesTool svg {
+  display: none;
+}
+#itemsPanel,
+#storageDialog {
+  color: var(--deep);
+  background: var(--paper);
+  border: 1px solid var(--sand);
+  border-radius: 22px;
+  width: min(94vw, 510px);
+  max-height: 92dvh;
+  padding: 18px;
+  box-shadow: 0 16px 50px #29484340;
+  overscroll-behavior: contain;
+}
+#itemsPanel::backdrop,
+#storageDialog::backdrop {
+  background: #192f2cb0;
+}
+.panelHead,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panelHead {
+  position: sticky;
+  top: -18px;
+  background: var(--paper);
+  z-index: 1;
+  padding: 5px 0;
+}
+#closeItems {
+  width: 44px;
+  min-height: 44px;
+  font-size: 22px;
+  background: var(--cream);
+}
+#panelTitle {
+  font-size: 23px;
+  margin: 4px 0;
+}
+#itemsPanel p {
+  line-height: 1.45;
+  color: var(--muted);
+}
+.filters button {
+  min-height: 48px;
+  font-size: 13px;
+  flex: auto;
+  white-space: normal;
+  padding: 6px;
+}
+#itemChoices label {
+  border-color: var(--sand);
+  color: var(--deep);
+}
+#itemChoices input {
+  accent-color: var(--petrol);
+}
+#itemsPanel #chosen {
+  margin: 0;
+  background: var(--cream);
+  border-left: 4px solid var(--clay);
+  border-radius: 8px;
+  color: var(--deep);
+  padding: 12px;
+}
+@media (min-width: 700px) {
+  #wizard:not(.sketch-full) .wizard-card {
+    max-width: 920px;
+  }
+  #roomTypes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .roomArt {
+    width: min(98%, 194px);
+  }
+  #roomTypes button {
+    padding-bottom: 14px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 699px) {
+  #roomTypes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .workspace-top .workspace-actions {
+    justify-content: space-between;
+  }
+  .workspace-top h2 {
+    margin: 3px 0;
+  }
+  .workspace .model-tools button {
+    font-size: 13px;
+  }
+  .workspace-top .workspace-actions button {
+    padding: 5px;
+    font-size: 11px;
+  }
+  #appHeader .brand small {
+    font-size: 8px;
+  }
+}
+@media (max-width: 370px) {
+  #appHeader .brand small {
+    display: none;
+  }
+  #appHeader .brand h1 {
+    font-size: 16px;
+  }
+  #appHeader .version {
+    font-size: 9px;
+  }
+  #appHeader {
+    padding: 6px;
+    gap: 4px;
+  }
+  .head-actions button {
+    padding: 6px;
+  }
+  #sketchBar button {
+    font-size: 11px;
+    padding: 2px;
+  }
+  #roomTypes {
+    gap: 7px;
+  }
+  #roomTypes button {
+    font-size: 13px;
+    padding-bottom: 6px;
+  }
+  #itemsPanel {
+    padding: 12px;
+  }
+  .panelHead {
+    top: -12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #wizard.sketch-full #sketchBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace-top {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+  }
+  .workspace-top h2 {
+    font-size: 14px;
+  }
+  .workspace .model-tools {
+    padding: 4px 8px;
+  }
+  #appWorkspace .view-tabs {
+    padding: 4px 8px;
+  }
+  .workspace-top .workspace-actions button {
+    font-size: 11px;
+  }
+  #appHeader {
+    padding: 4px 8px;
+  }
+}
+#plan,#planImage{background:#fff!important}
+.roomArt{mix-blend-mode:normal;border-radius:12px}
+#roomTypes button[aria-pressed=true]{background:#fdf0df}
+#roomTypes button[aria-pressed=true] span{color:var(--deep);background:var(--peach);border-radius:20px;padding:1px 10px}
+#roomTypes button span{padding:1px 0}
+#intro .intro-hero{mix-blend-mode:normal;border-radius:24px}
+@media(max-height:620px) and (orientation:portrait){
+ #intro .intro-hero{max-height:29dvh}
+ #intro .intro-list{margin:8px 0}
+ #intro .intro-card{justify-content:flex-start}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #intro .intro-card{align-content:start;justify-content:start}
+ #intro .intro-brand{margin:0}
+ #intro .intro-list{margin:4px 0 8px}
+ #intro .intro-mark{flex-direction:row}
+ #intro .intro-mark svg{width:32px;height:32px}
+ #intro .intro-card h1{font-size:22px}
+ #appWorkspace{padding:4px 8px}
+ body:not(.focus-mode) #iso{height:clamp(125px,calc(100dvh - 228px),300px);min-height:0}
+ #itemsPanel{padding:8px 14px}
+ .panelHead{top:-8px}
+ #itemsPanel p{margin:5px 0;font-size:13px}
+ #panelTitle{font-size:18px}
+ #itemChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+ #itemChoices label{padding:5px;min-height:44px;font-size:12px}
+}
+
+/* Model 01 only. The canvas is transparent where WebGL draws no surfaces. */
+:root {
+  --model-grid: #e8d7c5;
+  --model-wall: #ffebcd;
+  --model-edge: #80604c;
+  --model-x: #a54c35;
+  --model-z: #355e89;
+}
+body:has(#appWorkspace:not([hidden])) #appHeader {display:none}
+#appWorkspace:not([hidden]) {
+  max-width:none;
+  height:100vh;
+  height:100dvh;
+  padding:0;
+  margin:0;
+}
+#appWorkspace .workspace {
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  border:0;
+  border-radius:0;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:var(--paper);
+  overflow:hidden;
+}
+.modelBar {
+  position:relative;
+  display:flex;
+  flex:none;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 14px;
+  gap:8px;
+  background:var(--paper);
+  z-index:3;
+}
+.modelBar button,#appWorkspace .model-tools button {
+  min-width:44px;
+  min-height:44px;
+  font-weight:650;
+  touch-action:manipulation;
+}
+.modelName {color:var(--deep);font-size:17px;font-weight:700;letter-spacing:-.4px}
+.modelName small {margin-left:5px;font-size:12px;color:var(--wood)}
+.modelBar .modelIcon {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:none;
+  padding:0;
+  background:var(--cream);
+  color:var(--deep);
+  border:1px solid var(--sand);
+}
+.modelIcon svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.modelIcon[aria-pressed=false] .shrink,.modelIcon[aria-pressed=true] .enlarge {display:none}
+.modelBar button[aria-expanded=true],.modelBar #expand[aria-pressed=true]{color:white;background:var(--deep)}
+#appWorkspace .modelBar .view-tabs {
+  display:flex;
+  gap:2px;
+  margin:0 auto;
+  padding:3px;
+  border-radius:15px;
+  background:var(--leaf);
+}
+#appWorkspace .modelBar .view-tabs button {
+  flex:1 0 auto;
+  border:none;
+  border-radius:12px;
+  padding:0 16px;
+  font-size:14px;
+  color:var(--deep);
+  background:transparent;
+}
+#appWorkspace .modelBar .view-tabs button.active {color:white;background:var(--petrol);box-shadow:0 2px 4px #29484322}
+.modelBar #projectMenuPanel {
+  position:absolute;
+  top:calc(100% - 4px);
+  left:8px;
+  display:grid;
+  grid-template-columns:1fr;
+  width:204px;
+  max-height:calc(100dvh - 85px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:auto;
+  background:var(--paper);
+  padding:7px;
+  border:1px solid var(--sand);
+  border-radius:16px;
+  box-shadow:0 10px 26px #63432830;
+  gap:3px;
+}
+.modelBar #projectMenuPanel button {font-size:14px;text-align:left;padding:0 14px;border:0}
+.modelBar #projectMenuPanel button:hover {background:var(--leaf)}
+#appWorkspace .workspace .viewport {
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+  background:linear-gradient(160deg,var(--paper),var(--cream) 45%,var(--sand) 84%,var(--peach));
+  border-block:1px solid var(--sand);
+}
+body #appWorkspace .workspace .viewport #iso {display:block;background:transparent;width:100%;height:100%;min-height:0}
+#appWorkspace .workspace #plan {height:100%;min-height:0!important;overflow:auto}
+#appWorkspace .workspace #planImage {width:100%;height:100%!important;min-height:0!important;object-fit:contain}
+#appWorkspace .viewport #gizmo {
+  background:#fffaf3dc;
+  border:1px solid var(--sand);
+  border-radius:50%;
+  width:clamp(72px,11vmin,106px);
+  height:auto;
+  aspect-ratio:1;
+}
+#appWorkspace #webglStatus {color:var(--wood);font:700 11px system-ui;letter-spacing:1px}
+#appWorkspace .status {background:var(--paper);font-size:11px;padding:5px 14px 0;color:var(--muted)}
+#appWorkspace .workspace .model-tools {
+  flex:none;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,340px));
+  justify-content:center;
+  background:var(--paper);
+  gap:10px;
+  padding:10px 12px;
+}
+#appWorkspace .model-tools button {padding:8px;font-size:14px;line-height:1.25}
+.focus-mode #appWorkspace .model-tools,.focus-mode #appWorkspace .status {display:none!important}
+@media(min-width:600px){#appWorkspace #webglStatus{display:none}}
+@media(max-width:599px){
+  .modelName,#appWorkspace .status{display:none}
+  .modelBar {gap:5px;padding:5px 8px}
+  #appWorkspace .modelBar .view-tabs button {font-size:13px;padding:0 10px}
+}
+@media(max-width:360px){
+  .modelBar {gap:3px;padding:4px}
+  #appWorkspace .modelBar .view-tabs button {font-size:12px;padding:0 6px}
+  #appWorkspace .model-tools button {font-size:13px}
+}
+@media(max-height:520px){
+  #appWorkspace .status {display:none}
+  .modelBar {padding:2px 8px}
+  #appWorkspace .workspace .model-tools {padding:5px 10px}
+}
+
+:root { --model-glass:#91cbd1 }
+#featureBar {display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px;margin-top:4px}
+#featureBar button {display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;padding:2px;min-height:44px;background:var(--cream);color:var(--deep)}
+#featureBar svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round}
+#featureBar button[aria-pressed=true],#paramApply {color:white;background:var(--petrol)}
+#paramPanel {margin:10px 0}
+#paramInputs {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#paramInputs label {min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12px;justify-content:end}
+#paramInputs :is(input,select),#paramApply {min-height:44px;width:100%;font-size:16px;padding:6px}
+#paramInputs select {background:white;color:var(--deep);border-radius:8px}
+#paramError {color:#8c3720;font-size:13px}
+#sketchDrawer [hidden]{display:none!important}
+@media(max-width:360px){#featureBar button{font-size:11px;gap:2px}}
+@media(orientation:landscape) and (max-height:520px){
+  #wizard.sketch-full .wizard-card {grid-template-columns:min(42vw,310px) minmax(0,1fr)}
+  #wizard.sketch-full #sketchBar {grid-template-columns:repeat(5,minmax(44px,1fr))}
+  #wizard.sketch-full #sketchBar button {font-size:10px;padding:1px;white-space:normal}
+  #featureBar button {flex-direction:column;gap:0;font-size:11px}
+  #sketchDrawer {left:8px;width:min(42vw,310px)}
+}
+#wizard.sketch-full #sketchBar {grid-template-columns:repeat(6,minmax(44px,1fr))}
+#wizard.sketch-full #sketchBar button {padding:1px;font-size:11px;white-space:normal}
+#sketchBar #snapToggle[aria-pressed=true] {background:var(--leaf);color:var(--deep)}
+#wizardPreview [data-tip][r="22"]{fill:transparent;pointer-events:all}
+#wizardPreview [data-tip][r="6"]{fill:#ffbf69}
+#paramMini {display:block;width:100%;height:94px;border-radius:8px;background:white;margin:6px 0}
+#sketchDrawer:has(#paramPanel:not([hidden])) #editReset {display:none}
+@media(max-width:360px){#wizard.sketch-full #sketchBar button{font-size:10px}}
+@media(orientation:landscape) and (max-height:520px){
+  #wizard.sketch-full #sketchBar {grid-template-columns:repeat(3,minmax(44px,1fr))}
+  #wizard.sketch-full #roomEditor {overflow:auto;touch-action:pan-y}
+  #wizard.sketch-full #editSelection {height:auto;min-height:14px}
+  #wizard.sketch-full #wizardSummary {min-height:16px}
+  #paramMini {display:none}
+}
+
+#furnishList {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 18px}
+#furnishList button {padding:6px 2px;color:var(--deep);background:var(--cream);border:1px solid var(--sand);font-size:13px;display:grid;gap:4px;justify-items:center}
+#furnishList svg {height:clamp(56px,10vh,90px);width:94%;filter:drop-shadow(0 3px 2px #92604424)}
+#itemsPanel {overflow:auto;touch-action:pan-y}
+#itemsPanel .panelHead {top:0}
+@media(max-height:520px){#furnishList{grid-template-columns:repeat(4,1fr)}#itemsPanel .panelHead{top:-8px}}
+#pieceHistory {position:absolute;right:8px;top:6px;display:flex;gap:4px}
+#pieceHistory button,#piecePanel button {min-width:44px;min-height:44px;background:var(--cream);color:var(--deep);font-size:13px;padding:5px}
+#pieceHistory button {font-size:22px}
+#pieceHistory button:disabled {opacity:.55}
+#pieceAlert:not(:empty){position:absolute;bottom:4px;left:8px;max-width:75%;padding:6px 9px;background:#fff0db;color:#903411;font-size:13px;border-radius:10px;pointer-events:none}
+#piecePanel {padding:6px 10px;background:var(--paper);border-top:1px solid var(--sand);max-height:34dvh;overflow:auto;touch-action:pan-y;flex:none}
+.pieceRow,#pieceBasic,#pieceMore {display:flex;gap:5px;align-items:center;max-width:650px;margin:auto}
+#pieceName {flex:1;font-size:13px}
+#piecePanel #pieceRemove {color:#943512}
+#piecePanel label {flex:1;min-width:0;font-size:12px;color:var(--deep)}
+#piecePanel input {font-size:16px;width:100%;padding:4px 7px;min-height:44px}
+#piecePanel input[aria-invalid=true]{border-color:#b22}
+#pieceDetails {max-width:650px;margin:auto}
+#pieceDetails summary {padding:13px 0;cursor:pointer;min-height:44px;color:var(--petrol);font-weight:600}
+#pieceMore {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+#planImage {touch-action:none;user-select:none;-webkit-user-drag:none}
+#pieceHistory[hidden],#piecePanel[hidden]{display:none!important}
+@media(orientation:landscape) and (max-height:520px){
+  #piecePanel {position:absolute;right:0;top:54px;bottom:58px;max-height:none;width:min(340px,53vw);z-index:4}
+  .workspace:has(#piecePanel:not([hidden])) .viewport {margin-right:min(340px,53vw)}
+}
+#placedList button {min-height:44px;margin:0 5px 8px 0;font-size:12px}
+#piece-variant{height:44px;width:100%;color:var(--deep);background:white;border-radius:9px;font-size:14px}
+
+/* Presentation controls belong to Model 01, never to the project. */
+#wallMode,#planTools,#roomInfo {position:absolute;left:10px;z-index:2;color:var(--deep)}
+#wallMode,#planTools {top:6px}
+#wallMode,#dimensionMode,#planZoom,#infoToggle {background:var(--paper);border:1px solid var(--sand);color:var(--deep);border-radius:12px;font-weight:600;font-size:13px;padding:6px 10px;min-height:44px}
+#planZoom {min-width:44px;margin-left:5px}
+#wallMode[hidden],#planTools[hidden],#roomInfo[hidden],#infoRows[hidden]{display:none!important}
+#appWorkspace #webglStatus {top:56px}
+#roomInfo {bottom:6px;max-width:calc(100% - 20px);width:365px;background:white;border-radius:12px;box-shadow:0 2px 12px #29484312}
+#infoToggle {width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;white-space:normal}
+#infoToggle span{font-weight:500}
+#infoToggle:after{content:'⌃'}
+#infoToggle[aria-expanded=true]:after{content:'⌄'}
+#infoRows {max-height:min(42dvh,340px);overflow:auto;touch-action:pan-y;padding:5px 12px 12px}
+#infoRows div {display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--sand);font-size:13px}
+#infoRows small{display:block;line-height:1.4;margin-top:8px}
+#appWorkspace #plan{overscroll-behavior:contain;scrollbar-width:none}
+.viewport:has(#planTools:not([hidden])) #pieceAlert:not(:empty){bottom:56px}
+@media(max-height:520px){
+ #infoRows {max-height:calc(100dvh - 178px)}
+ #roomInfo {width:300px}
+ #infoToggle,#wallMode,#dimensionMode {font-size:12px}
+}
+
+#unitControls:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin:5px auto}
+#unitControls button,#kitchenFilter{min-height:44px;min-width:44px;color:var(--deep);background:var(--cream);border:1px solid var(--sand);border-radius:10px}
+#unitControls button[aria-pressed=true],#kitchenFilter[aria-pressed=true]{color:white;background:var(--petrol)}
+#kitchenFilter{margin-top:8px;width:100%}
+#furnishList small{font-size:11px}
+
+#quickRow{display:flex;gap:6px;flex-wrap:wrap}
+#quickRow button,#seriesZ,#unitControls select,#unitControls summary,#unitControls button{min-height:44px;min-width:44px;padding:7px 10px;border-radius:10px;background:var(--cream);color:var(--deep);border:1px solid var(--sand)}
+#quickRow button[aria-pressed=true],#unitControls button[aria-pressed=true]{background:var(--petrol);color:white}
+#itemsPanel:has(#serialAdd[aria-pressed=true]) #closeItems{width:auto;padding:5px 12px;font-size:15px}
+#seriesMount:not([hidden]){display:flex;gap:8px;align-items:center;color:var(--deep)}
+#seriesZ{width:96px;font-size:16px}
+#pieceAlert.valid:not(:empty){background:var(--deep);color:white}
+#unitControls details{flex-basis:100%;min-width:0}
+#unitControls summary{display:list-item}
+#unitControls summary,#runStats{font-size:14px;color:var(--deep);line-height:1.6}
+#unitControls select{font-size:16px}
+#unitColors{display:flex;flex-wrap:wrap;gap:3px}
+#unitColors button{height:44px;width:44px;background:var(--tone);border:4px solid var(--paper);box-shadow:inset 0 0 0 1px #29484340;border-radius:50%}
+#unitControls #deleteRun{color:#92391a}
+#unitControls [hidden],#pieceRemove[hidden]{display:none!important}
+#pieceAlert.valid:not(:empty){color:white;background:#416f68}

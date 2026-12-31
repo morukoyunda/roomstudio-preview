@@ -1,0 +1,865 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fbf2e5"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=6"><link rel="apple-touch-icon" sizes="180x180" href="./roomstudio-icon-v6-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./roomstudio-icon-v6-192.png"><title>RoomStudio TEST 45.1.2</title><style>
+:root{color-scheme:dark;--bg:#0a1019;--panel:#111d2a;--surface:#172536;--line:#2a3b4f;--ink:#e5edf5;--muted:#8ea4ba;--accent:#6eaff2;--brand:#183d59}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit;color:inherit;background:#142335;border:1px solid var(--line);border-radius:7px}button{cursor:pointer;padding:10px 13px;min-height:38px;font-weight:600}button.active{background:#244f76;border-color:#548ec0;color:#fff}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 22px 12px;background:#122a40;border-bottom:1px solid #29475e}.brand{display:flex;align-items:center;gap:10px}.brand img{width:40px;height:40px;border-radius:9px}.brand h1{font-size:20px;letter-spacing:-.6px;margin:0;font-weight:650}.brand small{font-size:9px;letter-spacing:1.5px;color:#a3bdd4}.version{font-size:10px;color:#83bbf4;border:1px solid #486987;border-radius:4px;padding:2px 4px;margin-left:7px;vertical-align:middle;letter-spacing:0}.head-actions{display:flex;gap:6px}.head-actions button{background:#1b3a55;font-size:12px}main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;max-width:1600px;margin:auto;padding:16px;align-items:start}section{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.workspace{min-width:0;position:sticky;top:12px}.workspace-top{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 12px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--muted);margin-bottom:6px}h2{font-size:19px;letter-spacing:-.4px;margin:0;font-weight:630}.workspace-top button{font-size:12px}.view-tabs{display:flex;gap:4px;align-items:center;padding:0 14px 12px}.view-tabs button{font-size:12px;border-color:transparent;background:transparent;color:var(--muted)}.view-tabs button.active{background:#244f76;color:#fff;border-color:#39668f}.view-tabs span{flex:1}.view-tabs #resetView{border:1px solid var(--line)}.viewport{position:relative;background:#0b1420;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}#iso,#plan{display:block;width:100%;height:clamp(360px,65vh,800px);touch-action:none;user-select:none;-webkit-user-select:none}#iso{cursor:grab;overscroll-behavior:contain}#iso:active{cursor:grabbing}#plan{background:#0b1420;color:#e5edf5}svg text:not([fill]){fill:currentColor}svg circle{fill:#b8d5e8}.view-label{position:absolute;left:12px;top:12px;font:10px ui-monospace,monospace;letter-spacing:1px;color:#8ea8bd;pointer-events:none}.axes{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;pointer-events:none}.axes b{border:1px solid #34495f;background:#142335;border-radius:5px;padding:4px 7px;font-size:10px}.x{color:#f2858b}.y{color:#65d4ac}.z{color:#78b8ff}.status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 15px;color:var(--muted);font-size:11px}.inspector section{padding:16px;margin-bottom:12px}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 12px}#picker{display:block;width:100%;background:#0d1825;border:1px solid var(--line);border-radius:8px;color:var(--ink)}#picker polygon{cursor:pointer}h3{font-size:12px;margin:17px 0 7px;font-weight:650}.counts{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}.counts button{padding:6px;min-width:34px;min-height:34px;font-size:12px}.wall{background:#142334;border:1px solid var(--line);border-radius:8px;padding:11px;margin:8px 0}.wall b{font-size:12px;display:block;margin-bottom:9px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}label{font-size:11px;color:var(--muted);display:block}input{width:100%;padding:9px;margin-top:4px;min-width:0;font-size:16px;font-variant-numeric:tabular-nums}input:disabled{background:#1b2c3d;color:#71879d}.wide{grid-column:1/-1}.tools{display:flex;gap:8px;margin:8px 0 12px}.project-actions small{color:var(--muted);font-size:11px}.focus-mode main{display:block;padding:0}.focus-mode .inspector{display:none}.focus-mode .workspace{position:fixed;inset:0;z-index:10;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}.focus-mode #iso,.focus-mode #plan{height:calc(100dvh - 160px - env(safe-area-inset-top))}@media(max-width:760px){header{padding-left:12px;padding-right:12px}.brand img{width:35px;height:35px}.brand h1{font-size:18px}.brand small{font-size:8px;letter-spacing:.8px}main{display:flex;flex-direction:column;padding:9px;gap:10px}.workspace,.inspector{width:100%;position:static}.workspace-top{padding:12px}.view-tabs{padding:0 8px 8px}#iso,#plan{height:clamp(280px,46dvh,480px)}.inspector section{padding:14px}.counts button{min-width:38px;min-height:38px}.status{padding:9px 10px}.head-actions button{min-height:36px;padding:7px 9px}}
+ 
+.orientation{position:absolute;right:10px;bottom:10px;width:100px;height:100px;pointer-events:none;background:#0b1420b8;border:1px solid #30465a;border-radius:12px}
+#creatorPlan{display:block;width:100%;height:clamp(360px,65vh,800px);background:#0b1420;color:#e5edf5;touch-action:pan-y}
+.focus-mode #creatorPlan{height:calc(100dvh - 160px - env(safe-area-inset-top))}
+#plan{touch-action:pan-y}
+.view-tabs{gap:3px}.view-tabs button{white-space:nowrap;padding:8px 10px}
+@media(max-width:760px){#creatorPlan{height:clamp(280px,46dvh,480px)}.view-tabs button{font-size:11px;padding:8px 5px}.orientation{width:86px;height:86px}}
+#plan{background:#fff;color:#203344;touch-action:pan-y}#plan text:not([fill]){fill:#203344}#plan{height:auto;min-height:280px;background:white;overflow:auto}.focus-mode #plan{height:calc(100dvh - 160px - env(safe-area-inset-top))}.focus-mode #planImage{width:100%;height:100%;object-fit:contain}
+
+.plane-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;align-items:start}.plane-column{min-width:0}.plane-heading{padding:7px 4px 6px;border:1px solid var(--line);background:#142335;border-radius:7px}.plane-name{display:block;width:100%;min-height:0;background:transparent;border:0;padding:2px;color:inherit;font-size:13px;font-weight:700;text-align:center;white-space:nowrap}.plane-name small{font-size:10px;color:inherit}.quantity{display:flex;align-items:center;gap:3px;margin-top:6px;justify-content:center}.quantity>span{font-size:12px;color:var(--muted)}.quantity input{min-width:0;width:100%;max-width:52px;margin:0;padding:5px 2px;text-align:center;font-size:16px;appearance:textfield;-moz-appearance:textfield}.quantity input::-webkit-inner-spin-button,.quantity input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.quantity-arrows{display:flex;flex-direction:column;gap:2px;flex-shrink:0}.quantity-arrows button{padding:0;width:22px;min-height:20px;line-height:16px;border-radius:4px;font-size:12px;color:var(--ink)}.quantity-arrows button:disabled{opacity:.3;cursor:default}.compact-wall{margin-top:6px;padding:5px 4px 7px;background:#122132;border:1px solid var(--line);border-radius:7px;min-width:0}.compact-wall.selected{border-color:#548ec0}.compact-wall-title{border:0;background:transparent;min-height:0;padding:4px 0;width:100%;font-size:11px;text-align:left;white-space:nowrap;color:#e5edf5}.compact-wall-title span{font-size:9px}.compact-field{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:3px;margin-top:4px;font-size:11px;font-weight:600}.compact-field input{margin:0;padding:6px 3px;width:100%;min-width:0;font-size:16px;text-align:center;border-radius:5px;appearance:textfield;-moz-appearance:textfield}.compact-field input::-webkit-inner-spin-button,.compact-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.compact-legend{font-size:10px;color:var(--muted);line-height:1.6;margin-top:10px}.compact-field input:focus{position:relative;z-index:1}@media(min-width:761px){.plane-columns{gap:4px}.compact-field{grid-template-columns:13px minmax(0,1fr);gap:2px}.compact-wall{padding:5px 3px}.quantity-arrows button{width:18px}.plane-heading{padding:6px 3px}}
+ .compact-field{grid-template-columns:23px minmax(0,1fr);gap:2px}.compact-field span{white-space:nowrap;font-size:10px}.compact-field input{padding-left:2px;padding-right:2px}
+.snap-field{margin-top:7px;font-size:10px}.snap-field select{display:block;width:100%;min-width:0;margin-top:3px;background:#142335;color:#e5edf5;border:1px solid #34516b;border-radius:5px;padding:6px 2px;font:inherit;font-size:12px}.snap-field select:focus{font-size:16px}
+.angled-add{width:100%;background:#244f76;border-color:#548ec0;color:#fff;font-size:13px}.angle-hint{margin:6px 0 10px}.snap-field select{font-size:16px}.compact-field:has(input[data-k="rotation"]) span{color:#f0c77c}
+.wall-title-row{display:flex;align-items:center;gap:2px}.wall-title-row .compact-wall-title{flex:1;min-width:0;width:auto}.wall-delete{flex:0 0 24px;display:grid;place-items:center;width:24px;min-height:26px;padding:2px;border:0;background:transparent;color:#ec9595;border-radius:4px}.wall-delete:hover,.wall-delete:active{background:#4e2936;color:#ffb4b4}
+.fold-chevron{font-size:11px;color:#a9c3d8}.wall-summary{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;margin:2px 0 3px}.wall-fields{border-top:1px solid #2a3b4f;margin-top:5px;padding-top:3px}.compact-wall{content-visibility:auto;contain-intrinsic-size:auto 48px}.wall-title-row .compact-wall-title{white-space:normal;overflow-wrap:anywhere}
+.model-tools{display:flex;gap:6px;padding:0 14px 10px}.model-tools button{font-size:12px;padding:6px 12px;min-height:32px}.model-tools #createTool{background:#244f76;border-color:#548ec0}.model-tools #createTool.active{background:#326d9f}.viewport #objectProperties{position:absolute;top:40px;right:8px;width:185px;max-height:calc(100% - 150px);overflow:auto;background:#142335f5;border:1px solid #45617c;border-radius:9px;padding:9px;z-index:4;box-shadow:0 4px 18px #0005}.property-header{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px;font-size:12px}.property-header button{min-height:24px;padding:0 7px;font-size:18px}.property-row{display:grid;grid-template-columns:1fr 76px;align-items:center;gap:6px;margin:5px 0;font-size:11px}.property-row input{margin:0;padding:5px;font-size:16px;text-align:right}.property-position{font-size:10px;color:var(--muted);margin:8px 0}.property-delete{width:100%;margin-top:9px;color:#ec9595;font-size:12px}.property-snap select{font-size:16px}.property-snap{margin-top:8px}#createView{background:#0b1420}#createGrid{display:block;width:100%;height:auto;max-height:58vh;touch-action:manipulation;cursor:crosshair;background:#0b1420} .create-controls{padding:10px 12px;background:#142335;border-top:1px solid var(--line)}#createPrompt{font-weight:600;color:#78b8ff;font-size:13px;margin-bottom:8px}.point-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.point-fields input{margin:2px 0 0;padding:6px;font-size:16px}.create-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.create-actions button{font-size:12px;min-height:34px;padding:7px 8px}#createConfirm{background:#244f76;border-color:#548ec0;flex:1}#createConfirm:disabled{opacity:.4}#createLength{font-size:12px;color:#eab85a;margin-top:8px}.focus-mode #createView{max-height:calc(100dvh - 180px);overflow:auto}@media(max-width:760px){.viewport #objectProperties{width:145px;right:5px;top:29px;max-height:calc(100% - 35px);padding:6px}.property-row{grid-template-columns:1fr 57px;gap:3px}.property-row input{padding:4px 2px}.property-header{font-size:11px}.model-tools{padding:0 8px 7px}.point-fields{gap:5px}.viewport:has(#objectProperties:not([hidden])) #gizmo{right:155px;width:68px;height:68px}}
+
+/* Keep modelling tools accessible independently of document scrolling and active view. */
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+.model-tools{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));background:#111d2af5;border:1px solid #39536d;border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 -4px 18px #0006;box-sizing:border-box}
+.model-tools button{min-height:38px;white-space:nowrap}
+.focus-mode .workspace{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px));overflow:auto;box-sizing:border-box}
+.focus-mode #iso{height:calc(100dvh - 226px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.focus-mode #createView{max-height:calc(100dvh - 246px - env(safe-area-inset-bottom,0px));overflow:auto}
+@media(max-width:760px){.model-tools{width:100%;border-radius:0;gap:8px}.model-tools button{flex:1;min-width:0;padding:7px 5px}.focus-mode #iso{height:calc(100dvh - 206px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+
+/* Keep toolbar inside the workspace in a visible, non-clipped position. */
+body{padding-bottom:0}
+.workspace .model-tools{position:relative;z-index:6;bottom:auto;left:auto;transform:none;width:100%;max-width:none;justify-content:flex-start;padding:8px 10px;gap:8px;background:#14283b;border:0;border-top:1px solid #39536d;border-radius:0;box-shadow:none}
+.model-tools button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;min-height:44px;padding:6px 4px;background:#1c3045;border:1px solid #39536d}
+.model-tools button.active{background:#244f76;border-color:#78b8ff}
+.model-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.model-tools svg circle{fill:#1c3045}
+.focus-mode .workspace{display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px);overflow:hidden}
+.focus-mode .workspace-top,.focus-mode .view-tabs,.focus-mode .model-tools,.focus-mode .status{flex-shrink:0}
+.focus-mode .viewport{flex:1;min-height:0;overflow:auto}
+.focus-mode #iso,.focus-mode #plan{height:100%;min-height:0}
+.focus-mode #createView{max-height:100%;overflow:auto}
+.viewport #objectProperties{top:32px;bottom:8px;max-height:none;width:200px;overscroll-behavior:contain;touch-action:pan-y}
+@media(max-width:760px){.workspace .model-tools{gap:5px;padding:6px}.model-tools button{font-size:12px;gap:4px}.viewport #objectProperties{width:152px;top:26px;bottom:5px;right:5px;max-height:none}.viewport:has(#objectProperties:not([hidden])) #gizmo{right:160px}}
+/* V0.24 contextual operations and session history */
+.model-tools button:disabled,.context-tools button:disabled{opacity:.38;cursor:default}
+.context-tools{display:flex;align-items:center;gap:5px;padding:5px 10px;background:#111d2a;border-top:1px solid var(--line);flex-wrap:wrap}
+.context-tools button{min-height:44px;padding:5px 9px;font-size:12px;flex:1;white-space:nowrap}
+.context-tools .context-label{flex:1 0 100%;font-size:11px;color:var(--muted)}
+.context-tools #deleteTool{color:#ec9595}
+.focus-mode .context-tools{flex-shrink:0}
+@media(max-width:760px){.context-tools{padding:4px 6px;gap:4px}.context-tools button{padding:4px 6px;font-size:11px}}
+/* V0.25 transform overlay */
+#transformOverlay{position:absolute;top:0;left:0;pointer-events:none;z-index:3;overflow:hidden;touch-action:none}
+#transformOverlay .handle{pointer-events:stroke;cursor:grab;touch-action:none}
+#transformOverlay .handle:active{cursor:grabbing}
+#transformPanel{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:#142335;border-top:1px solid var(--line)}
+#transformPanel button{min-height:44px;padding:6px 10px;font-size:12px}
+#transformPanel input{width:90px;margin:0;padding:7px;min-height:44px}
+#transformPanel span{font-size:11px;color:var(--muted)}
+#transformPanel button:disabled{opacity:.35}
+.focus-mode #transformPanel{flex-shrink:0}
+@media(max-width:760px){#transformPanel{padding:4px 6px;gap:4px}#transformPanel button{padding:5px 8px}#transformPanel input{width:76px}}
+#transformPanel select{min-height:44px;max-width:100%;background:#142335;color:var(--ink);border:1px solid var(--line);border-radius:7px;font-size:16px;padding:5px}#transformPanel #transformSign{min-width:44px;font-size:18px}#transformPanel #transformHint{flex-basis:100%}#transformOverlay .edge-hit{pointer-events:stroke;cursor:pointer;touch-action:none}
+#transformPanel .sign-choice{min-width:44px;font-size:20px;line-height:1}
+#transformPanel .sign-choice.active{background:#244f76;border-color:#78b8ff}
+#transformPanel #transformHint{flex-basis:100%}
+
+/* V0.29 — approachable room setup */
+#welcome{max-width:880px;margin:24px auto;padding:16px}
+#welcome h2{font-size:clamp(24px,5vw,36px);letter-spacing:-1px;margin:8px 0}
+#welcome p{color:var(--muted);line-height:1.6}
+.welcome-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.welcome-choice{text-align:left;min-height:108px;padding:18px;background:#172a3d;border:1px solid #39536d;border-radius:14px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.welcome-choice strong{font-size:18px}.welcome-choice small{font-size:13px;color:var(--muted);font-weight:400;line-height:1.4}
+.welcome-choice.primary{background:#244f76;border-color:#6eaff2}
+#wizard{position:fixed;inset:0;z-index:80;background:#080e17ed;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.wizard-card{max-width:680px;margin:12px auto;background:#111d2a;border:1px solid #39536d;border-radius:18px;padding:clamp(14px,4vw,26px)}
+.wizard-top,.wizard-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wizard-top button,.wizard-actions button{min-height:44px}
+.wizard-actions{margin-top:18px}.wizard-actions .primary{background:#244f76;border-color:#6eaff2;flex:1}
+.wizard-progress{height:4px;background:#2a3b4f;margin:14px 0 20px;border-radius:4px;overflow:hidden}.wizard-progress div{height:100%;background:#78b8ff}
+.shape-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.shape-choice{padding:10px 4px;min-width:0;background:#172536;min-height:100px}.shape-choice svg{display:block;width:100%;height:74px;margin:auto;fill:#23394e;stroke:#a1bdd4;stroke-width:3;stroke-linejoin:round}.shape-choice.active svg{fill:#315d82;stroke:#9bd2ff}
+.wizard-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.wizard-fields label{font-size:13px;color:var(--ink)}.wizard-fields input{min-height:44px;background:#0d1825}.wizard-fields small{color:var(--muted)}
+#wizardPreview{display:block;width:100%;height:230px;background:#0d1825;border:1px solid var(--line);border-radius:12px}
+#wizardSummary{font-size:14px;color:#b1d5f1;line-height:1.6;margin-top:10px}
+#wizardError{color:#ffb0a8;font-size:13px;min-height:18px;margin:6px 0}
+#workspaceHome{font-size:12px} .workspace-top .workspace-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+body.wizard-open{overflow:hidden}
+@media(max-width:760px){#welcome{margin:8px auto;padding:16px}.welcome-grid{grid-template-columns:1fr;gap:8px}.welcome-choice{min-height:82px;padding:12px}.welcome-choice strong{font-size:16px}.wizard-card{margin:0 auto}.shape-choice svg{height:60px}#wizardPreview{height:205px}.workspace-top .workspace-actions button{padding:6px 8px}}
+#wizardPreview{height:clamp(250px,42vh,390px);touch-action:none}
+#roomEditor{margin-top:12px}.edit-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.edit-tools button{min-height:44px;padding:8px;font-size:13px}.edit-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.edit-toolbar button{min-height:44px;flex:1;font-size:12px}.edit-tools button:disabled,.edit-toolbar button:disabled{opacity:.4}.edit-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.edit-fields input{min-height:44px}.edit-fields label{font-size:12px}.edit-note{font-size:12px;color:var(--muted);line-height:1.5}.edit-apply{width:100%;min-height:44px;background:#244f76;border-color:#6eaff2}.edit-apply:disabled{opacity:.4}#wizardPreview .room-edge{pointer-events:stroke;cursor:pointer}#wizardPreview .room-corner{pointer-events:all;cursor:pointer}
+#editFeatures{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#editFeatures button{font-size:12px;min-height:44px;padding:7px 10px}#editFeatures button.active{border-color:#eab85a;color:#ffe19b}#editDelete{color:#ffb0a8}#wizardPreview .feature-mark{pointer-events:all;cursor:pointer}#wizardPreview .feature-hit{pointer-events:stroke;cursor:pointer}
+/* Dynamic Sketch Editor */
+#sketchPoint{margin:8px 0;padding:10px;border:1px solid #39536d;border-radius:10px;background:#142335}
+#sketchPoint .edit-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sketchPoint button{min-height:44px}
+#sketchPoint .point-controls{display:flex;gap:6px;flex-wrap:wrap}
+#sketchPoint .point-controls button{flex:1}
+#wizardPreview .room-corner{cursor:grab;touch-action:none}
+#wizardPreview .room-edge{touch-action:none}
+#wizardPreview{touch-action:none;height:clamp(270px,44vh,440px)}
+#wizardPreview .point-visible{pointer-events:none}
+#sketchHelp{color:#b1d5f1;line-height:1.5;font-size:13px;margin:8px 0}
+
+/* V0.33: fixed, non-scrolling sketch workspace. Only the optional tools drawer scrolls. */
+html.sketch-lock,body.sketch-lock{overflow:hidden;overscroll-behavior:none;height:100%;width:100%}
+body.sketch-lock{position:fixed;inset:0}
+#wizard.sketch-full{position:fixed;inset:0;width:100%;height:100%;height:100dvh;padding:0;overflow:hidden;overscroll-behavior:none;background:#0b1420;touch-action:none}
+#wizard.sketch-full .wizard-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"head" "tools" "canvas" "message" "actions";width:100%;max-width:none;height:100%;min-height:0;margin:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border:0;border-radius:0;gap:5px;overflow:hidden;position:relative}
+#wizard.sketch-full .wizard-top{grid-area:head;min-height:44px;gap:8px}
+#wizard.sketch-full .wizard-top .eyebrow{margin:0}
+#wizard.sketch-full .wizard-progress,#wizard.sketch-full #wizardTitle,#wizard.sketch-full #wizardDescription{display:none}
+#sketchHeading{font-size:16px;flex:1}
+#wizard.sketch-full #roomEditor{grid-area:tools;margin:0;min-width:0}
+#sketchBar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#sketchBar button{min-height:44px;padding:4px 2px;font-size:11px;white-space:nowrap}
+#sketchBar button:disabled{opacity:.35}
+#wizard.sketch-full #wizardPreviewWrap{grid-area:canvas;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;touch-action:none}
+#wizard.sketch-full #wizardPreview{height:100%;min-height:0;flex:1;width:100%;display:block;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#wizard.sketch-full #wizardSummary{flex-shrink:0;font-size:12px;margin:4px 0 0;line-height:1.3;white-space:normal}
+#wizard.sketch-full #wizardError{grid-area:message;min-height:0;margin:0;font-size:11px;line-height:1.25;max-height:28px;overflow:hidden}
+#wizard.sketch-full #wizardError:empty{display:none}
+#wizard.sketch-full .wizard-actions{grid-area:actions;margin:0;gap:6px}
+#wizard.sketch-full .wizard-actions button{min-height:44px}
+#sketchDrawer{position:absolute;right:max(8px,env(safe-area-inset-right));top:100px;z-index:5;width:min(330px,calc(100% - 16px));max-height:calc(100% - 164px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#142335fa;border:1px solid #45617c;border-radius:12px;padding:10px;box-shadow:0 8px 30px #0009}
+#sketchDrawer .edit-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sketchDrawer #sketchPoint{padding:0;border:0;background:none}
+#sketchDrawer .edit-toolbar{margin:6px 0}
+#sketchDrawerClose{width:100%;min-height:44px}
+#wizard.sketch-full #editSelection{margin:4px 0 0;line-height:1.25;font-size:11px;min-height:14px;max-height:28px;overflow:hidden}
+#wizard.sketch-full .room-corner{touch-action:none}
+@media(orientation:landscape) and (max-height:520px){
+#wizard.sketch-full .wizard-card{grid-template-columns:160px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"head head" "tools canvas" "message message" "actions actions"}
+#sketchBar{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sketchDrawer{top:54px;left:174px;right:auto;width:min(320px,calc(100% - 190px));max-height:calc(100% - 110px)}
+}
+#sketchBar{grid-template-columns:repeat(3,minmax(0,1fr))}#sketchDelete:not(:disabled){color:#ffb0a8}#wizard.sketch-full #wizardError,#wizard.sketch-full #wizardError:empty{min-height:28px;max-height:28px;display:block}#wizard.sketch-full #editSelection{height:28px;min-height:28px;max-height:28px}#wizard.sketch-full #wizardSummary{min-height:32px} @media(min-width:650px) and (min-height:521px){#sketchBar{grid-template-columns:repeat(6,minmax(0,1fr))}} @media(orientation:landscape) and (max-height:520px){#sketchBar{grid-template-columns:repeat(2,minmax(0,1fr))}} @keyframes sketchSnapFlash{0%{stroke:#d8fcff;stroke-width:8}100%{stroke:#64d9ff;stroke-width:4}}.snap-flash{animation:sketchSnapFlash .32s ease-out 1;pointer-events:none}#repairDialog{position:absolute;inset:0;z-index:12;background:#08111ddd;display:flex;align-items:center;justify-content:center;padding:12px;touch-action:pan-y}#repairCard{width:min(620px,100%);max-height:100%;overflow:auto;background:#142335;border:1px solid #45617c;border-radius:14px;padding:12px;touch-action:pan-y}#repairOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#repairOptions button{white-space:normal;min-height:44px;text-align:left;padding:8px}#repairOptions svg{display:block;width:100%;height:100px;background:#0b1420;border-radius:6px;margin-bottom:6px}#repairCancel{width:100%;min-height:44px;margin-top:8px}
+/* V0.35 — Welcome & Guided Experience */
+.guide-trigger{color:#a9d6ff;background:#19364f;border-color:#416b91;font-size:12px;min-height:44px;white-space:nowrap;padding:8px 10px}
+#welcome .welcome-guide{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#welcome .welcome-guide small{color:var(--muted);flex:1;min-width:145px;font-size:12px}
+#intro,#discover{position:fixed;inset:0;z-index:150;background:#080f19f5;overflow:auto;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));touch-action:pan-y}
+#discover{z-index:160;background:#080f19eF}
+.intro-card,.discover-card{max-width:620px;margin:auto;background:#111d2a;border:1px solid #34516b;border-radius:20px;padding:clamp(16px,4vw,28px)}
+.intro-brand,.discover-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.intro-brand img{width:38px;height:38px;border-radius:10px}.intro-brand strong{flex:1;font-size:20px;letter-spacing:-.5px}
+.intro-brand button,.discover-top button{min-height:44px}
+.intro-hero{display:block;width:100%;height:clamp(145px,27dvh,240px);margin:12px 0;background:radial-gradient(ellipse at center,#1c354d 0%,#101b29 70%);border-radius:14px}
+.intro-card h2{text-align:center;font-size:clamp(24px,5.5vw,38px);line-height:1.12;letter-spacing:-1px;margin:10px 0}
+.intro-sub{text-align:center;color:#b0c6d9;font-size:14px;line-height:1.45;margin:10px 0 18px}
+.intro-list{display:grid;gap:9px;margin:18px 0}.intro-list div{display:flex;align-items:center;gap:10px;line-height:1.35}
+.intro-list span{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;background:#1b344b;border:1px solid #395a77;border-radius:8px;color:#a8d4f5;font-size:18px}
+.intro-primary{width:100%;background:#2c6090;border-color:#78b8ff;min-height:48px;font-size:15px}
+.intro-pref{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 0 0;font-size:13px}.intro-pref input{width:20px;height:20px;margin:0;accent-color:#78b8ff}
+.discover-top strong{flex:1;font-size:16px}.discover-top small{color:#a8bcd0;font-size:12px}
+#guideScene{display:block;width:100%;height:clamp(180px,32dvh,320px);background:#0b1420;border:1px solid #39536d;border-radius:12px;margin:12px 0}
+#guideTopic{font-size:20px;line-height:1.25;margin:8px 0}#guideText{font-size:14px;line-height:1.5;min-height:44px;color:#b8cada;margin:8px 0}
+#guideDots{display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 0}#guideDots span{height:5px;width:7px;border-radius:5px;background:#40546a}#guideDots span.active{width:24px;background:#78b8ff}
+.guide-controls{display:flex;gap:6px;align-items:center}.guide-controls button{min-height:44px;flex:1;padding:7px 4px;font-size:12px}.guide-controls #guideNext{background:#244f76;border-color:#6eaff2}
+.guide-foot{font-size:11px;color:#8ea4ba;line-height:1.4;margin:10px 0 0}
+.guide-callout{color:#ffe09b;stroke:#eab85a;stroke-width:2;fill:none}
+body.guide-lock{overflow:hidden}
+@media(max-width:760px){.workspace-actions .guide-trigger{padding:6px 7px;font-size:11px}.wizard-top .guide-trigger{padding:6px 7px;font-size:11px}.intro-card,.discover-card{padding:16px}}
+@media(orientation:landscape) and (max-height:520px){.intro-card,.discover-card{max-width:900px}.intro-hero,#guideScene{height:160px}.intro-list{grid-template-columns:repeat(3,minmax(0,1fr))}.intro-card h2{font-size:25px}.intro-sub{margin:6px 0}.intro-list{margin:8px 0}.guide-foot{margin:5px 0}}
+@media(prefers-reduced-motion:reduce){#guideScene *{animation:none!important}}
+
+/* V0.36 — RoomStudio warm brand identity */
+:root{--bg:#fcf0df;--panel:#fff9f0;--surface:#eef3e9;--line:#d7d8c9;--ink:#263d40;--muted:#546b68;--accent:#356b6b;--brand:#356b6b;--warm:#e99a42;--sage:#89bfa8;--cream:#fcf0df;color-scheme:light}
+html,body{background:var(--bg);color:var(--ink)}
+button,input,.snap-field select{background:#fffaf4;color:var(--ink);border-color:#c9d3c9;border-radius:10px}
+button.active,.view-tabs button.active,.model-tools button.active,.model-tools #createTool.active{background:#356b6b;color:#fff;border-color:#356b6b}
+button:focus-visible,input:focus-visible{outline:2px solid #356b6b;outline-offset:2px}
+button:disabled{opacity:.48}
+input:disabled{background:#e6ebe4;color:#627470}
+header{background:#fff9f0;border-bottom:1px solid #dedbcf}.brand small,.version{color:#476d68}.version{border-color:#aac4b7}.head-actions button{background:#e8f0e5;color:#263d40}
+#welcome{background:transparent;border:0;padding:clamp(16px,4vw,28px);max-width:900px}
+#welcome h2{font-size:clamp(28px,5vw,42px);font-weight:710;line-height:1.12;letter-spacing:-1.3px}
+.welcome-choice{background:#fffaf3;border:1px solid #d8ded1;box-shadow:0 3px 12px #263d4008;border-radius:18px;color:#263d40}
+.welcome-choice.primary{background:#356b6b;border-color:#356b6b;color:white}
+.welcome-choice.primary small{color:#eff8ef}
+.guide-trigger{background:#e4eee2;border-color:#b9d0bd;color:#285e5f;border-radius:12px}
+.wizard-card,.discover-card{background:#fff9f0;border:1px solid #d7d8c9;border-radius:20px;color:#263d40}
+#wizard,#discover{background:#e9e5d8f5}
+.wizard-progress{background:#dce6d9}.wizard-progress div{background:#356b6b}
+.wizard-actions .primary,.edit-apply,.guide-controls #guideNext,#createConfirm,.angled-add{background:#356b6b;border-color:#356b6b;color:#fff}
+.shape-choice{background:#f3f5ed;border-color:#cbd8c9}
+.shape-choice svg{fill:#d9e8da;stroke:#608b7d}
+.shape-choice.active{background:#e4eee1;border-color:#356b6b;color:#263d40}
+.shape-choice.active svg{fill:#89bfa8;stroke:#356b6b}
+.wizard-fields input{background:#fffdf8}
+#wizard.sketch-full{background:#fcf0df}
+#wizard.sketch-full .wizard-card{background:#fcf0df}
+#wizardPreview,#guideScene,#repairOptions svg{background:#263d40;border-color:#54726d}
+#wizardSummary{color:#355e58}#wizardError{color:#9f392b}
+#sketchDrawer,#repairCard,#sketchPoint{background:#fff9f0;border-color:#c9d3c9;color:#263d40}
+#repairDialog{background:#263d407d}
+#sketchDelete:not(:disabled),#editDelete,.context-tools #deleteTool,.property-delete,.wall-delete{color:#a44432}
+#sketchBar button{background:#fff9f0;border-color:#cbd8c9;color:#263d40}
+#sketchBar button.active{background:#356b6b;color:#fff}
+#guideText,.guide-foot,.discover-top small{color:#546b68}
+#guideDots span{background:#cfdbce}#guideDots span.active{background:#356b6b}
+.workspace,.inspector section,.compact-wall,.plane-heading,.wall{background:#fff9f0;border-color:#d7d8c9;color:#263d40}
+.workspace .model-tools,.context-tools,#transformPanel,.create-controls{background:#eef3e9;border-color:#cbd8c9}
+.model-tools button,.model-tools #createTool,.view-tabs #resetView{background:#fff9f0;border-color:#c9d3c9;color:#263d40}
+.model-tools svg circle{fill:none}
+.compact-wall-title,.fold-chevron{color:#355e58}.compact-wall.selected{border-color:#356b6b}
+.wall-fields{border-color:#d7d8c9}
+.viewport{background:#263d40;border-color:#d7d8c9}
+.viewport #objectProperties{background:#fff9f0f5;color:#263d40;border-color:#a9beb0}
+#picker,#createGrid,#createView{background:#263d40;color:#edf5ef}
+#createPrompt{color:#356b6b}#createLength{color:#8a5420}
+#transformPanel .sign-choice.active{background:#356b6b;border-color:#356b6b;color:#fff}
+.compact-field:has(input[data-k="rotation"]) span{color:#8a5420}
+#intro{background:radial-gradient(ellipse at -12% -8%,#c7ddca 0%,transparent 36%),radial-gradient(ellipse at 114% 112%,#f7c17a 0%,transparent 35%),#fcf0df;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#intro .intro-card{background:transparent;border:0;border-radius:0;max-width:680px;min-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)));padding:8px 0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;overflow:visible;color:#263d40}
+.intro-brand{position:relative;justify-content:center;padding:0 58px 0;min-height:74px}
+.intro-mark{display:flex;align-items:center;flex-direction:column;gap:3px}.intro-mark svg{width:43px;height:43px}.intro-brand strong{font-size:clamp(24px,5vw,31px);font-weight:750;letter-spacing:-1.1px;color:#263d40}
+#introSkip{position:absolute;right:0;top:4px;border:0;border-radius:24px;background:#f0ddc3;color:#263d40;font-size:13px;padding:8px 13px}
+.intro-art{display:flex;justify-content:center;align-items:center;margin:10px 0 4px;min-width:0}
+#intro .intro-hero{display:block;width:100%;max-width:620px;height:auto;max-height:36dvh;object-fit:contain;aspect-ratio:3/2;margin:0;background:none;border-radius:0;mix-blend-mode:multiply}
+#intro .intro-card h2{font-size:clamp(25px,5.7vw,40px);font-weight:750;letter-spacing:-1.25px;line-height:1.13;margin:8px auto 0;text-align:center;text-wrap:balance;max-width:620px}
+#introTitle span{color:#b65e15}
+.intro-accent{height:4px;width:54px;margin:16px auto 8px;background:linear-gradient(90deg,#356b6b 0 65%,#e99a42 65%);border-radius:8px}
+#intro .intro-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:14px 0 20px;text-align:center}
+#intro .intro-list div{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;padding:0 7px;border-right:1px solid #dccfbb}
+#intro .intro-list div:last-child{border:0}
+#intro .intro-list span{width:42px;height:42px;flex:0 0 42px;background:#e3e9d6;border:0;color:#356b6b;border-radius:13px;display:grid;place-items:center}
+#intro .intro-list span svg{width:25px;height:25px}
+#intro .intro-list div:nth-child(2) span{background:#fae2c3;color:#ad5814}
+#intro .intro-list p{margin:0;font-size:clamp(11px,2.9vw,15px);line-height:1.35;color:#263d40;font-weight:540}
+#introStart{width:100%;max-width:480px;align-self:center;background:#356b6b;border:0;border-radius:30px;color:#fffaf0;min-height:52px;font-size:16px;letter-spacing:-.15px;box-shadow:0 8px 20px #356b6b20}
+#introStart:active{background:#285757}
+#intro .intro-pref{min-height:44px;color:#546b68;font-size:13px;padding:8px 0 0}
+#intro .intro-pref input{accent-color:#356b6b}
+@media(max-width:360px){#intro .intro-list p{font-size:11px}#intro .intro-list div{padding:0 4px}.intro-brand strong{font-size:23px}}
+@media(orientation:landscape) and (max-height:520px){#intro .intro-card{max-width:900px;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"brand brand" "hero slogan" "hero accent" "hero benefits" "hero cta" "hero pref";column-gap:24px;align-items:center}.intro-brand{grid-area:brand}.intro-art{grid-area:hero}#intro .intro-hero{max-height:62dvh}#introTitle{grid-area:slogan}.intro-accent{grid-area:accent}#intro .intro-list{grid-area:benefits;margin:6px 0 12px}#introStart{grid-area:cta}#intro .intro-pref{grid-area:pref}}
+/* V0.37 sketch theme and explicit selection layer */
+#wizardPreview,#guideScene,#repairOptions svg{background:#263d40;border-color:#708f80}
+#wizardPreview [data-highlight]{pointer-events:none}
+#wizardPreview .room-edge{stroke:transparent;pointer-events:stroke}
+#wizardPreview .room-corner{pointer-events:all}
+#wizardPreview .snap-flash{animation:sketchSnapFlash .32s ease-out 1}
+/* V0.38 — single workspace, warm model rendering */
+#appWorkspace{display:block;max-width:1200px}
+#appWorkspace .inspector{display:none!important}
+#appWorkspace .workspace{position:relative;top:auto;width:100%}
+.focus-mode #appWorkspace .workspace{position:fixed;inset:0}
+#projectMenuPanel{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#eef3e9;border-top:1px solid #cbd8c9}
+#projectMenuPanel button{min-height:44px;flex:1;white-space:nowrap;font-size:12px}
+#menuClear{color:#a44432}
+#iso{background:#263d40}
+#plan,#planImage{background:#fff9f0!important}
+.orientation{background:#263d40dd;border-color:#708f80}
+.view-label{color:#c3d8ce}
+@media(max-width:760px){#appWorkspace{padding:9px}.focus-mode #appWorkspace{padding:0}.workspace-top{gap:6px;align-items:flex-start}.workspace-top .workspace-actions{gap:4px}.workspace-top .workspace-actions button{min-height:44px;padding:5px 7px;font-size:11px}.workspace-top h2{font-size:17px}#projectMenu{min-width:44px}#iso{height:clamp(340px,58dvh,660px)}.focus-mode #iso{height:100%}}
+/* V0.40: visual viewport, persistent action footer and compact layout */
+#wizard,#intro,#discover{top:var(--rs-vtop,0px);bottom:auto;height:100vh;height:100dvh;height:var(--rs-vheight,100dvh);max-height:none;left:0;right:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#wizard:not(.sketch-full){max-height:calc(100% - var(--rs-vtop,0px));max-height:calc(100dvh - var(--rs-vtop,0px));padding:8px;display:flex;flex-direction:column}
+#wizard:not(.sketch-full) .wizard-card{display:flex;flex-direction:column;width:100%;max-width:680px;height:100%;min-height:0;overflow:hidden;margin:0 auto;padding:0}
+#wizardBody{flex:1;min-height:0;overflow:auto;padding:14px;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#wizard:not(.sketch-full) .wizard-actions{flex:none;position:relative;margin:0;padding:10px 14px max(10px,env(safe-area-inset-bottom,0px));background:#fff9f0;border-top:1px solid #d7d8c9;z-index:2}
+#wizard:not(.sketch-full) #wizardPreview{height:clamp(130px,30vh,300px);touch-action:pan-y}
+#wizard.sketch-full{height:100vh;height:100dvh;height:var(--rs-vheight,100dvh);touch-action:auto}
+#wizard.sketch-full #wizardBody{display:contents}
+#wizard.sketch-full .wizard-card{grid-template-rows:auto auto minmax(0,1fr) auto auto;overflow:hidden}
+#wizard.sketch-full .wizard-actions{min-height:44px;flex-shrink:0}
+#wizard.sketch-full #wizardPreview{touch-action:none}
+#wizard.sketch-full #sketchDrawer{touch-action:pan-y}
+#wizard.sketch-full #wizardError,#wizard.sketch-full #wizardError:empty{min-height:20px;max-height:28px}
+#wizard.sketch-full #editSelection{height:24px;min-height:24px}
+#wizard.sketch-full #wizardSummary{min-height:18px}
+#wizardNext{min-width:0;white-space:normal}
+#wizardError{overflow-wrap:anywhere}
+#updateNotice{position:fixed;z-index:180;bottom:max(12px,env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:480px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #aac4b7;border-radius:12px;background:#fff9f0;box-shadow:0 5px 24px #263d4033;font-size:12px}
+#updateNotice button{min-height:44px;flex:none}#updateApply{background:#356b6b;color:white}#updateNotice span{flex:1}
+body.wizard-open #storageStatus,body.guide-lock #storageStatus,body.wizard-open #updateNotice,body.guide-lock #updateNotice{display:none!important}
+@media(max-width:360px){.wizard-top{flex-wrap:wrap}.wizard-top button{padding:5px 7px}#sketchBar button{font-size:10px;padding:3px 1px}.wizard-actions button{padding:8px}.wizard-fields{gap:6px}.wizard-fields input{min-width:0;width:100%}}
+@media(orientation:landscape) and (max-height:520px){#wizard.sketch-full .wizard-card{grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"head head" "tools canvas" "message message" "actions actions"}#wizard.sketch-full #roomEditor{overflow:auto;touch-action:pan-y;min-height:0}#wizard.sketch-full #sketchBar button{min-height:36px}#wizard.sketch-full #editSelection{height:auto;min-height:0}#wizard.sketch-full #wizardSummary{font-size:10px}#wizard:not(.sketch-full) #wizardPreview{height:130px}}
+#roomTypes,#itemChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+#roomTypes button,#itemChoices label{display:flex;align-items:center;gap:9px;position:relative;background:#fffdf8;color:#263d40;border:1px solid #cbd8c9;border-radius:15px;padding:12px;min-height:58px;cursor:pointer;font-size:14px;font-weight:600}
+#roomTypes button{flex-direction:column;justify-content:center;gap:5px;padding:10px 4px}
+#roomTypes svg{width:36px;height:36px;fill:none;stroke:#356b6b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#roomTypes [aria-pressed=true],#itemChoices label:has(:checked){background:#e4eee1;box-shadow:inset 0 0 0 1px #356b6b;border-color:#356b6b}
+#roomTypes [aria-pressed=true]::after{content:'✓';position:absolute;top:6px;right:7px;color:white;background:#356b6b;border-radius:50%;line-height:20px;width:20px;font-size:13px}
+#itemChoices input{width:19px;height:19px;min-height:0;margin:0;accent-color:#356b6b}
+#roomLabel{color:#356b6b;font-size:17px}
+#wizardShapes .shape-choice{min-height:64px;padding:5px;font-size:13px}
+#wizardShapes svg{height:38px}
+#wizardBack{white-space:normal}
+#wizardStep{white-space:nowrap}
+@media(min-width:600px){#roomTypes{grid-template-columns:repeat(4,minmax(0,1fr))}#roomTypes button{min-height:114px}#roomTypes svg{width:44px;height:44px}}
+@media(max-height:700px){#roomTypes{gap:7px;margin:10px 0}#roomTypes button{min-height:64px;padding:6px 2px;font-size:13px}#roomTypes svg{height:29px}.wizard-progress{margin:6px 0 12px}}
+@media(max-width:370px){#sketchHeading{font-size:12px}#itemChoices label{padding:8px;font-size:13px}}
+</style><link rel="stylesheet" href="./theme.css"><header id="appHeader"><div class="brand"><img src="./roomstudio-icon-v6-192.png" alt=""><div><h1>RoomStudio<span class="version">TEST 45.1.2</span></h1><small>SPATIAL DESIGN WORKSPACE</small></div></div><div class="head-actions"><button id="save" title="Projeyi kaydet">Kaydet</button><button id="load" title="Projeyi aç">Aç</button><input id="file" type="file" accept=".json" hidden></div></header>
+<section id="welcome" hidden aria-label="Başlangıç ekranı"><div class="eyebrow">ROOMSTUDIO · TASARIMINA BAŞLA</div><h2>Hayal et. Şekillendir. Yaşa.</h2><div class="welcome-grid"><button id="welcomeNew" class="welcome-choice primary"><strong>＋ Yeni oda oluştur</strong><small>Şekil ve ölçülerle adım adım başla.</small></button><button id="welcomeContinue" class="welcome-choice" hidden><strong>↗ Projeme devam et</strong><small>Cihazda kayıtlı tasarımını aç.</small></button><button id="welcomeLoad" class="welcome-choice"><strong>↑ Kayıtlı proje aç</strong><small>RoomStudio JSON dosyasını içe aktar.</small></button><button id="welcomeFree" class="welcome-choice"><strong>◇ Serbest tasarım</strong><small>Oda tipini serbest bırakarak başla.</small></button></div><div class="welcome-guide"><button id="welcomeDiscover" class="guide-trigger">✦ Discover</button><small id="welcomeGuideHint">Kısa gösterimlerle RoomStudio’yu keşfet.</small><button id="welcomeIntro" class="guide-trigger">Tanıtım</button></div></section>
+<main id="appWorkspace"><section class="workspace"><div class="modelBar" role="group" aria-label="Model görüntüleme">
+<button class="modelIcon" id="projectMenu" aria-expanded="false" aria-controls="projectMenuPanel" aria-label="Menü" title="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<nav id="projectMenuPanel" hidden aria-label="Üst navigasyon">
+<button id="workspaceDiscover" class="guide-trigger">✦ Discover</button><button id="workspaceHome">Başlangıç</button>
+<button id="menuSave">Kaydet</button><button id="menuLoad">Aç</button>
+<button id="menuBackups" aria-haspopup="dialog" aria-controls="storageDialog">Kurtarma kopyaları</button>
+</nav>
+<div class="modelName">Model 01 <small>4 / 4</small></div>
+<div class="view-tabs" role="group" aria-label="Görünüm"><button id="view3d" class="active" aria-pressed="true">3D Görünüm</button><button id="viewPlan" aria-pressed="false">2D Plan</button></div>
+<button id="resetView" class="modelIcon" aria-label="Görünüme sığdır" title="Görünüme sığdır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg></button>
+<button id="expand" class="modelIcon" aria-label="Tam ekran" title="Tam ekran" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="enlarge" d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/><path class="shrink" d="M20 4l-7 7m0-6v6h6M4 20l7-7m0 6v-6H5"/></svg></button></div>
+<div hidden inert class="context-tools" role="toolbar" aria-label="Nesne ve işlem araçları"><span class="context-label" id="contextLabel"></span><button id="undoTool" aria-label="Geri al">↶ Geri al</button><button id="redoTool" aria-label="Yinele">↷ Yinele</button><button id="moveTool" hidden>Taşı</button><button id="rotateTool" hidden>Döndür</button><button id="copyTool" hidden>Kopyala</button><button id="deleteTool" hidden>Sil</button></div><div id="transformPanel" hidden><button id="axisX" aria-label="X ekseni">X</button><button id="axisY" aria-label="Y ekseni">Y</button><button id="axisZ" aria-label="Z ekseni">Z</button><button id="transformPlus" class="sign-choice active" aria-label="Pozitif yön" aria-pressed="true">+</button><button id="transformMinus" class="sign-choice" aria-label="Negatif yön" aria-pressed="false">−</button><input id="transformValue" type="number" step="any" inputmode="decimal" aria-label="Hareket miktarı" placeholder="Δ cm"><button id="transformApply">Uygula</button><button id="transformClose">×</button><span id="transformHint"></span></div><div class="viewport"><canvas id="iso" aria-label="3D oda modeli"></canvas><svg id="transformOverlay" hidden style="display:none" aria-label="Nesne taşıma ve döndürme kolları"></svg><div id="plan" style="display:none;background:#fff;width:100%;min-height:280px;position:relative" aria-label="Canlı teknik yerleşim planı"><img id="planImage" alt="Ölçülü kuş bakışı teknik oda planı" width="1000" height="720" style="display:block;width:100%;height:auto;min-height:0;background:white"><div id="planError" style="display:none;color:#203344;padding:16px;font-size:13px"></div></div><div id="createView" hidden><svg id="createGrid" viewBox="0 0 800 560" aria-label="Duvar başlangıç ve bitiş noktaları"></svg><div class="create-controls"><div id="createPrompt"></div><div class="point-fields"><label>P1 X<input id="p1x" type="number" step="any" inputmode="decimal"></label><label>P1 Y<input id="p1y" type="number" step="any" inputmode="decimal"></label><label>P2 X<input id="p2x" type="number" step="any" inputmode="decimal"></label><label>P2 Y<input id="p2y" type="number" step="any" inputmode="decimal"></label><label>H (cm)<input id="createH" type="number" min="1" value="280" inputmode="decimal"></label><label>T (cm)<input id="createT" type="number" min="1" value="10" inputmode="decimal"></label></div><div id="createLength"></div><div class="create-actions"><button id="createUndo">Noktaları sıfırla</button><button id="createCancel">İptal</button><button id="createConfirm">Duvarı oluştur</button></div></div></div><div id="objectProperties" hidden><div class="property-header"><b id="propertyTitle">Properties</b><button id="closeProperties" aria-label="Paneli kapat">×</button></div><div id="propertyFields"></div></div><select id="wallMode" aria-label="Duvar görünümü"><option value="full">Tam görünüm</option><option value="cut">Kesit görünümü</option><option value="glass">Şeffaf duvarlar</option></select>
+<div id="planTools" hidden><select id="dimensionMode" aria-label="Ölçülendirme"><option value="none">Ölçüsüz</option><option value="basic" selected>Temel ölçüler</option><option value="detail">Detaylı ölçüler</option></select><button id="planZoom" aria-label="Planı yakınlaştır">1×</button></div>
+<div id="roomInfo" hidden><button id="infoToggle" aria-expanded="false" aria-controls="infoRows"></button><div id="infoRows" hidden></div></div>
+<div id="pieceHistory" hidden><button id="pieceUndo" aria-label="Mobilya geri al">↶</button><button id="pieceRedo" aria-label="Mobilya yinele">↷</button></div><div id="pieceAlert" role="status"></div><div class="view-label" id="webglStatus">PERSPEKTİF</div><svg id="gizmo" class="orientation" viewBox="0 0 110 110" aria-label="Kamera yönüne bağlı XYZ koordinat sistemi"></svg></div><section id="piecePanel" hidden>
+<div class="pieceRow"><strong id="pieceName"></strong><button id="pieceRotate" aria-label="90 derece döndür">↻ 90°</button><button id="pieceCopy">Kopyala</button><button id="pieceRemove">Sil</button><button id="pieceClose" aria-label="Düzenlemeyi kapat">×</button></div>
+<div id="pieceBasic"></div><details id="pieceDetails"><summary>Konum ve gelişmiş ölçüler</summary><div id="unitControls" hidden>
+<select aria-label="Hizalama mesafesi" id="snapDistance"><option value="6">6 cm</option><option selected value="14">14 cm</option><option value="22">22 cm</option></select><button id="unitSnap" aria-pressed="true">Hizala</button>
+<button id="scopeGroup">Grubu seç</button><button id="deleteRun" hidden>Grubu sil</button>
+<button id="unitGroup" aria-pressed="true">Grubu taşı</button>
+<button id="unitDetach">Bağı ayır</button>
+<button id="unitTop">Tezgâhı birleştir</button>
+<details id="runInfo"><summary id="runTitle"></summary><p id="runStats"></p></details>
+<details id="paintUnit"><summary id="colorScope">Dolap rengi</summary>
+<select id="colorTarget" aria-label="Renklendirilecek bölüm"><option value="all">Gövde ve kapaklar</option><option value="front">Kapaklar</option><option value="top">Tezgâh</option><option value="body">Gövde</option></select>
+<div id="unitColors"></div></details>
+</div><div id="pieceMore"></div></details>
+</section><div class="status"><span id="gestureHint">Sürükle: döndür · İki parmak: yakınlaştır</span><span id="stats"></span></div><div class="model-tools" role="toolbar" aria-label="Oda ve eşya listesi"><button id="returnRoom">Odayı tekrar düzenle</button><button hidden id="selectTool" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 7 18 3-8 8-3Z"/></svg><span>Seç</span></button><button hidden id="createTool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>Oluştur</span></button><button id="propertiesTool" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>Mobilyalar ve eşyalar</span></button></div></section>
+<aside class="inspector" hidden aria-hidden="true"><section><div class="eyebrow">GEOMETRİ / CM</div><h2>Duvarlar ve yüzeyler</h2><p class="hint">Bir düzlem seç ve yüzey sayısını belirle.</p><button id="addAngled" class="angled-add">＋ Açılı duvar ekle</button><p class="hint angle-hint">A° ile açıyı değiştir; Snap ile mevcut duvarın ucuna bağla. Yeni duvar 45° ile başlar.</p><svg id="picker" viewBox="0 0 300 160"></svg><div id="controls"></div></section><section class="project-actions"><div class="eyebrow">PROJE</div><div class="tools"><button id="example">Örnek oda</button><button id="clear">Temizle</button></div><small>Değişiklikler cihazında otomatik saklanır.</small></section></aside></main>
+<div id="wizard" hidden role="dialog" aria-modal="true" aria-labelledby="wizardTitle"><section class="wizard-card"><div id="wizardBody"><div class="wizard-top"><span id="wizardStep" class="eyebrow">ADIM 1 / 4</span><strong id="sketchHeading" hidden>Oda geometrisi</strong><button id="wizardDiscover" class="guide-trigger">✦ Discover</button><button id="wizardCancel" aria-label="Sihirbazı kapat">×</button></div><div class="wizard-progress"><div id="wizardProgress" style="width:33.333%"></div></div><h2 id="wizardTitle">Odanın şeklini seç</h2><p id="wizardDescription" class="hint"></p>
+<div id="roomTypes" role="group" aria-label="Oda türü"></div><div id="wizardShapes" class="shape-grid"><button class="shape-choice active" data-shape="rect" id="shapeRect"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 14H108V76H12Z"/></svg>Dikdörtgen</button><button class="shape-choice" data-shape="l" id="shapeL"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 14H65V42H108V76H12Z"/></svg>L şeklinde</button><button class="shape-choice" data-shape="u" id="shapeU"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 14H43V48H77V14H108V76H12Z"/></svg>U şeklinde</button></div>
+<div id="wizardDimensions" hidden><div class="wizard-fields"><label>Toplam genişlik (cm)<input id="roomW" type="number" min="30" max="10000" step="any" inputmode="decimal" value="400"></label><label>Toplam uzunluk (cm)<input id="roomD" type="number" min="30" max="10000" step="any" inputmode="decimal" value="500"></label><label>Tavan yüksekliği (cm)<input id="roomH" type="number" min="30" max="10000" step="any" inputmode="decimal" value="280"></label><label>Duvar kalınlığı (cm)<input id="roomT" type="number" min="1" max="1000" step="any" inputmode="decimal" value="10"></label><label id="cutWLabel" hidden>Girinti genişliği (cm)<input id="roomCutW" type="number" min="1" step="any" inputmode="decimal" value="150"></label><label id="cutDLabel" hidden>Girinti derinliği (cm)<input id="roomCutD" type="number" min="1" step="any" inputmode="decimal" value="150"></label></div><p class="hint">Ölçüler duvarların iç yüzeyleri arasındadır. Duvar kalınlığı dışa eklenir.</p></div>
+<div id="roomEditor" hidden><div id="sketchBar"><button id="editUndo" aria-label="Geri al">↶ Geri al</button><button id="editRedo" aria-label="Yinele">↷ Yinele</button><button id="pointInsert" disabled>＋ Nokta</button><button id="sketchTools">Araçlar</button><button id="sketchDelete" disabled>Sil</button><button id="snapToggle" aria-pressed="true" title="Otomatik hizalama">Snap ✓</button></div><div id="featureBar" role="group" aria-label="Duvara ekle">
+<button id="partitionTool" data-tool="partition"><svg viewBox="0 0 24 24"><path d="M2 5H22 M12 5V21"/></svg>Bölme duvarı</button>
+<button id="doorTool" data-tool="door"><svg viewBox="0 0 24 24"><path d="M4 21V3H20V21 M4 3L15 6V22L4 20 M12 13h1"/></svg>Kapı</button>
+<button id="windowTool" data-tool="window"><svg viewBox="0 0 24 24"><path d="M4 3H20V20H4Z M2 21H22 M12 3V20 M4 11H20"/></svg>Pencere</button></div><p id="editSelection" class="edit-note">Planda bir duvara veya köşeye dokun.</p><div id="sketchDrawer" hidden><div class="edit-tools"><button id="editRecess">↳ Girinti</button><button id="editOut">↰ Çıkıntı</button><button id="editAngle">◩ Açılı köşe</button></div><section id="paramPanel" hidden><strong id="paramTitle"></strong><div id="paramInputs"></div><svg id="paramMini" role="img" aria-label="Canlı plan önizlemesi" viewBox="0 0 270 100"></svg><div id="paramError" role="status"></div><button id="paramApply">Uygula</button></section><div id="sketchPoint" hidden><strong id="pointTitle">Köşeyi düzenle</strong><div class="edit-fields"><label>Yatay konum (cm)<input id="pointX" type="number" inputmode="decimal" step="any"></label><label>Dikey konum (cm)<input id="pointY" type="number" inputmode="decimal" step="any"></label></div><div class="point-controls"><button id="pointApply">Konumu uygula</button><button id="pointDelete">Noktayı kaldır</button></div><p class="edit-note" id="pointLengths"></p></div><div id="editFields" hidden><div class="edit-fields"><label id="editWidthLabel">Genişlik (cm)<input id="editWidth" type="number" min="1" step="any" inputmode="decimal" value="100"></label><label id="editDepthLabel">Derinlik (cm)<input id="editDepth" type="number" min="1" step="any" inputmode="decimal" value="50"></label><label id="editOffsetLabel">Başlangıçtan (cm)<input id="editOffset" type="number" min="0" step="any" inputmode="decimal" value="50"></label></div><p id="editDetail" class="edit-note"></p><div class="edit-toolbar"><button id="editCancel">Vazgeç</button><button id="editApply" class="edit-apply">Değişikliği ekle</button></div></div><div class="edit-toolbar"><button id="editReset">Şablona dön</button></div><button id="sketchDrawerClose">Araçları kapat</button></div></div><div id="wizardPreviewWrap" hidden><svg id="wizardPreview" viewBox="0 0 420 250" role="img" aria-label="Ölçülü oda planı önizlemesi"></svg><div id="wizardSummary"></div></div><div id="repairDialog" hidden role="dialog" aria-modal="true" aria-label="Geometriyi nasıl birleştirelim?"><div id="repairCard"><h2>Nasıl birleştirelim?</h2><p class="hint"><span id="repairCount"></span> geçerli seçenek bulundu. Önizlemelerden birini seç.</p><div id="repairOptions"></div><button id="repairCancel">Vazgeç</button></div></div><div id="wizardError" role="alert"></div></div><div class="wizard-actions"><button id="wizardBack">Geri</button><button id="wizardNext" class="primary">Devam et</button></div></section></div><div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introTitle"><section class="intro-card"><div class="intro-brand"><div class="intro-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v21L24 46 5 35V14Z" fill="#d8e9dc" stroke="#285e5f" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 3v22L5 35M24 25l19 10" fill="none" stroke="#285e5f" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 10l11 7v13l-11-7Z" fill="#e99a42"/></svg><strong>RoomStudio</strong></div><button id="introSkip">Atla ›</button></div><div class="intro-art"><img id="introHero" class="intro-hero" src="./roomstudio-hero-v36.webp" width="480" height="320" alt="Petrol yeşili duvarları, turuncu tekstilleri ve bitkileriyle sıcak bir izometrik minyatür oda"></div><h2 id="introTitle">Hayal et. Şekillendir. <span>Yaşa.</span></h2><div class="intro-accent" aria-hidden="true"></div><div class="intro-list"><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h20M9 9l-5 5 5 5m10-10 5 5-5 5"/></svg></span><p>Odanı gerçek ölçüleriyle oluştur.</p></div><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 11-6 11 6-11 6Z M3 17l11 6 11-6"/></svg></span><p>Her köşesini özgürce şekillendir.</p></div><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 3 10 6v10l-10 6-10-6V9Z M4 9l10 6 10-6m-10 6v10"/></svg></span><p>Tasarımlarını 3 boyutta keşfet.</p></div></div><button id="introStart" class="intro-primary">Tasarlamaya başla →</button><label class="intro-pref"><input id="introNever" type="checkbox"> Bir daha gösterme</label></section></div><div id="discover" hidden role="dialog" aria-modal="true" aria-labelledby="guideTopic"><section class="discover-card"><div class="discover-top"><strong>✦ Discover</strong><small id="guideCount"></small><button id="guideClose" aria-label="Rehberi kapat">×</button></div><svg id="guideScene" viewBox="0 0 320 220" role="img" aria-label="Animasyonlu örnek oda"></svg><h2 id="guideTopic"></h2><p id="guideText"></p><div id="guideDots" aria-hidden="true"></div><div class="guide-controls"><button id="guidePrev">Geri</button><button id="guidePlay">Duraklat</button><button id="guideNext">İleri</button></div><p class="guide-foot">Bu gösterim ayrı bir örnek üzerinde çalışır. Tasarımın değişmez. Rehberi istediğin zaman kapatabilirsin.</p></section></div><button id="storageStatus" hidden style="position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:210;max-width:94vw;white-space:normal;background:#fcf0df;color:#263d40"></button>
+<dialog id="itemsPanel" aria-labelledby="panelTitle">
+<div class="panelHead"><strong id="roomLabel"></strong><button id="closeItems" aria-label="Kapat">×</button></div>
+<h2 id="panelTitle">Mobilyalar ve eşyalar</h2>
+<div id="quickRow"><button id="serialAdd" aria-pressed="false">Seri ekle</button>
+<button id="autoJoin" aria-pressed="true">Otomatik bağla</button></div>
+<p id="catalogNote" role="status"></p>
+<label id="seriesMount" hidden>Üst dolap · Montaj (cm) <input id="seriesZ" type="number" step="0.5" inputmode="decimal"></label>
+<div class="filters"><button id="suggestItems">Önerilenler</button><button id="allItems">Tüm mobilyalar ve eşyalar</button></div>
+<button id="kitchenFilter">Mutfak</button>
+<div id="furnishList"></div><div id="placedList"></div><strong>Alışveriş listesi</strong><p>İşaretledikleriniz yalnızca listeye eklenir.</p><div id="itemChoices" role="group" aria-label="Eşya listesi"></div>
+<p id="chosen" aria-live="polite"></p>
+</dialog>
+<dialog id="storageDialog" style="max-width:min(90vw,420px)">
+<h2>Proje kurtarma</h2>
+<p id="storageMessage"></p>
+<p>Kopyaları indir. Geçerli proje dosyasını Aç ile geri yükleyebilirsin.</p>
+<button id="modelDownload">Açık tasarımı indir</button>
+<button id="originalDownload">Özgün kaydı indir</button>
+<button id="recoverModel">Yedekle ve açık tasarımı kullan</button>
+<div id="backupList"></div>
+<form method="dialog"><button>Kapat</button></form>
+</dialog>
+<div id="updateNotice" hidden role="status"><span>RoomStudio’nun yeni sürümü hazır.</span><button id="updateLater">Sonra</button><button id="updateApply">Güncelle</button></div><script src="./project.js"></script>
+<script src="./wizard.js"></script>
+<script src="./geometry.js"></script>
+<script src="./parametric.js"></script>
+<script src="./features.js"></script>
+<script src="./furniture.js"></script>
+<script src="./families.js"></script>
+<script src="./kitchen.js"></script>
+<script src="./joinery.js"></script>
+<script src="./furniture-view.js"></script>
+<script src="./layout.js"></script>
+<script src="./visualization.js"></script>
+<script src="./technical.js"></script>
+<script src="./unit-tools.js"></script>
+<script src="./interior.js"></script>
+<script src="./storage.js"></script>
+<script src="./history-buttons.js"></script>
+<script>
+const expandedWalls=new WeakSet();const C={YZ:'#f2858b',XZ:'#65d4ac',XY:'#78b8ff'},N={YZ:'X',XZ:'Y',XY:'Z'},$=x=>document.getElementById(x);let state={YZ:[],XZ:[],XY:[]},active='YZ',selected=0,angle=-.8,elevation=.58,zoom=1,panX=0,panY=0;
+function downloadProject(text,name){
+  const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=name;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function warnSave(message){
+  saveProblem=message;
+  $('storageMessage').textContent=message;
+  $('storageStatus').textContent='⚠ '+message+' · Kurtarma';
+  $('storageStatus').hidden=false;
+}
+function storageError(error){
+  warnSave(error?.name==='QuotaExceededError'
+    ?'Alan dolu. Projeni indir.':'Depolamaya erişilemiyor. Projeni indir.');
+}
+try{
+  storedRaw=localStorage.getItem(PROJECT_KEY);
+  if(storedRaw!==null){
+    try{state=readLocal(storedRaw)}
+    catch{
+      protectedRecord=true;
+      warnSave('Kayıt açılamadı. Özgün veri korunuyor.');
+    }
+  }
+}catch(error){protectedRecord=true;storageError(error)}
+let lastDrawn=JSON.stringify(state), savedModel=lastDrawn;
+// A renderer can still have an old localStorage snapshot after lock handoff.
+// Commit a shared comparison value before releasing the origin lock.
+window.addEventListener('beforeunload',event=>{
+  if(pendingWrites || lastDrawn!==savedModel){
+    event.preventDefault();
+    event.returnValue=true;
+  }
+});
+function clearSaveWarning(){
+  saveProblem='';
+  $('storageStatus').hidden=true;
+  $('storageStatus').textContent='';
+  $('storageMessage').textContent='';
+}
+$('menuBackups').onclick=$('storageStatus').onclick=()=>{
+  closeProjectMenu();
+  $('originalDownload').hidden=!protectedRecord || storedRaw===null;
+  $('recoverModel').hidden=$('originalDownload').hidden || !navigator.locks;
+  const list=$('backupList');
+  list.replaceChildren();
+  try{
+    const keys=backupKeys();
+    if(!saveProblem) $('storageMessage').textContent=keys.length?'':'Henüz kurtarma kopyası yok.';
+    for(const key of keys){
+      const button=document.createElement('button');
+      button.textContent='Kopyayı indir · '+key.slice(-8);
+      button.onclick=()=>{
+        try{
+          const data=localStorage.getItem(key);
+          if(data===null)throw Error();
+          downloadProject(data,'roomstudio-'+key.slice(-8)+'.json');
+        }catch(error){storageError(error)}
+      };
+      list.append(button);
+    }
+  }catch(error){storageError(error)}
+  $('storageDialog').showModal();
+};
+$('originalDownload').onclick=()=>downloadProject(storedRaw,'roomstudio-original.json');
+$('modelDownload').onclick=()=>downloadProject(projectFile(state),'roomstudio-preview-45.1.2.json');
+$('recoverModel').onclick=async()=>{
+  if(!protectedRecord || storedRaw===null || !P.some(p=>state[p].length)){
+    alert('Önce Aç ile geçerli bir proje yükle veya bir oda oluştur.');return;
+  }
+  if(!confirm('Özgün veri yedeklensin ve açık tasarım ana kayıt olsun mu?'))return;
+  try{
+    await navigator.locks.request(PROJECT_KEY,()=>withRevision(()=>{
+      if(localStorage.getItem(PROJECT_KEY)!==storedRaw){
+        warnSave('Başka sekme kaydı değiştirdi. Projeni indir.');return;
+      }
+      const next=JSON.stringify(state);
+      readLocal(next);
+      localStorage.setItem(BACKUP_PREFIX+crypto.randomUUID(),storedRaw);
+      localStorage.setItem(PROJECT_KEY,next);
+      storedRaw=savedModel=lastDrawn=next;
+      protectedRecord=false;
+      clearSaveWarning();
+      $('storageDialog').close();
+      return next;
+    }));
+  }catch(error){storageError(error)}
+};
+function choose(p,i=0){active=p;selected=i;if(state[p][i])expandedWalls.add(state[p][i]);controls();refreshProperties();draw()}function isFixed(p,i){return i===0&&state[p][i]?.fixed!==false}
+function removeWalls(p,indices){let removed=new Set(indices),old=state[p],map=new Map(),kept=old.filter((w,i)=>{if(removed.has(i))return false;map.set(i,map.size);return true});for(const q of P)for(let j=0;j<state[q].length;j++){let w=state[q][j];if(q===p&&removed.has(j))continue;if(w.snap&&w.snap.p===p&&removed.has(w.snap.i)){let o=wallOrigin(q,j);w.offset=q==='YZ'?o[0]:o[1];w.start=q==='YZ'?o[1]:o[0];w.snap=null}}
+for(const q of P)for(let j=0;j<state[q].length;j++){let w=state[q][j];if(q===p&&removed.has(j))continue;if(w.snap&&w.snap.p===p)w.snap.i=map.get(w.snap.i)}
+if(removed.has(0)&&kept.length)kept[0].fixed=false;state[p]=kept;choose(p,Math.max(0,Math.min(selected,kept.length-1)))}
+function deleteWall(p,i){if(!state[p][i])return;if(!confirm(p+'-'+(i+1)+' silinsin mi? Diğer yüzeylerin konumları korunacaktır.'))return;removeWalls(p,[i])}
+function count(p,n){n=Math.max(0,Math.min(MAX_SURFACES,Math.trunc(Number(n)||0)));if(n<state[p].length){removeWalls(p,Array.from({length:state[p].length-n},(_,i)=>n+i));return}let old=state[p].length;while(state[p].length<n)state[p].push(def(p,state[p].length));choose(p,n>old?n-1:Math.min(selected,Math.max(0,n-1)))}
+function field(p,i,k,label,description){let fixed=(isFixed(p,i)&&['offset','start','base'].includes(k))||(!!state[p][i].snap&&['offset','start'].includes(k));let positive=['length','height','thickness'].includes(k);return '<label class="compact-field" title="'+description+'"><span>'+label+'</span><input type="number" inputmode="decimal" step="any" '+(positive?'min="1" ':'')+'data-p="'+p+'" data-i="'+i+'" data-k="'+k+'" aria-label="'+p+'-'+(i+1)+' '+description+(k==='rotation'?' (°)':' (cm)')+'" value="'+(state[p][i][k]??0)+'" '+(fixed?'disabled':'')+'></label>'}
+function wallFields(p,i){return field(p,i,'length','W',p==='YZ'?'Y genişliği':'X genişliği')+field(p,i,'height',p==='XY'?'D':'H',p==='XY'?'Y derinliği':'Z yüksekliği')+field(p,i,'thickness','T',N[p]+' yönünde kalınlık')+(p==='XY'?'':field(p,i,'rotation','A°','Z ekseni etrafında dönüş açısı'))+field(p,i,'offset','Δ'+N[p],'İlk yüzeyden '+N[p]+' yönünde uzaklık')+(isFixed(p,i)?'':field(p,i,'start',p==='YZ'?'Y₀':'X₀','Başlangıç koordinatı')+field(p,i,'base',p==='XY'?'Y₀':'Z₀','İkinci başlangıç koordinatı'))+(p!=='XY'&&!isFixed(p,i)?snapField(p,i):'')}
+function controls(){let poly={YZ:'150,100 55,128 55,40 150,12',XZ:'150,100 245,128 245,40 150,12',XY:'150,100 245,128 150,155 55,128'};$('picker').innerHTML=['XY','YZ','XZ'].map(p=>'<polygon data-plane="'+p+'" points="'+poly[p]+'" fill="'+C[p]+'" fill-opacity="'+(active===p?.35:.12)+'" stroke="'+C[p]+'"/>').join('')+'<g pointer-events="none" font-weight="bold"><text x="90" y="76">YZ</text><text x="193" y="76">XZ</text><text x="142" y="139">XY</text><path d="M150 100L275 135" stroke="#f2858b"/><path d="M150 100L25 135" stroke="#65d4ac"/><path d="M150 100V2" stroke="#78b8ff"/><text x="280" y="140" fill="#f2858b">X</text><text x="10" y="140" fill="#65d4ac">Y</text><text x="155" y="13" fill="#78b8ff">Z</text><circle cx="150" cy="100" r="3"/></g>';$('picker').querySelectorAll('[data-plane]').forEach(e=>e.onclick=()=>choose(e.dataset.plane));$('controls').innerHTML='<div class="plane-columns">'+P.map(p=>'<div class="plane-column"><div class="plane-heading" style="color:'+C[p]+'"><button class="plane-name" data-select-plane="'+p+'">'+p+' <small>· '+N[p]+'</small></button><div class="quantity"><span>×</span><input type="number" inputmode="numeric" min="0" max="'+MAX_SURFACES+'" step="1" data-quantity="'+p+'" aria-label="'+p+' yüzey adedi" value="'+state[p].length+'"><div class="quantity-arrows"><button data-step="1" data-plane-count="'+p+'" aria-label="'+p+' adet artır">▴</button><button data-step="-1" data-plane-count="'+p+'" aria-label="'+p+' adet azalt">▾</button></div></div></div>'+state[p].map((w,i)=>'<div class="compact-wall '+(active===p&&selected===i?'selected':'')+'"><div class="wall-title-row"><button class="compact-wall-title" data-wall-plane="'+p+'" data-wall-index="'+i+'" aria-expanded="'+expandedWalls.has(w)+'"><span class="fold-chevron">'+(expandedWalls.has(w)?'▾':'▸')+'</span> '+p+'-'+(i+1)+(isFixed(p,i)?' <span title="Orijine sabit">🔒</span>':'')+'</button><button class="wall-delete" data-delete-plane="'+p+'" data-delete-index="'+i+'" aria-label="'+p+'-'+(i+1)+' sil" title="Sil"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg></button></div><div class="wall-summary" data-summary="'+p+':'+i+'">'+w.length+' × '+w.height+' cm</div>'+(expandedWalls.has(w)?'<div class="wall-fields">'+wallFields(p,i)+'</div>':'')+'</div>').join('')+'</div>').join('')+'</div><div class="compact-legend">W: Width · H: Height · D: Depth · T: Thickness<br>ΔX / ΔY / ΔZ: İlk yüzeyden uzaklık (varsayılan 50 cm).<br>X₀ / Y₀ / Z₀: Başlangıç koordinatı · Birim: cm<br>A°: Düzlemden Z etrafında dönüş (pozitif = saat yönünün tersi). Snap: Duvar başlangıcını başka bir duvarın referans ucuna bağlar.</div>';
+$('controls').querySelectorAll('[data-select-plane]').forEach(e=>e.onclick=()=>choose(e.dataset.selectPlane));
+$('controls').querySelectorAll('[data-wall-plane]').forEach(e=>e.onclick=()=>{let p=e.dataset.wallPlane,i=+e.dataset.wallIndex,w=state[p][i];if(expandedWalls.has(w))expandedWalls.delete(w);else expandedWalls.add(w);active=p;selected=i;controls();refreshProperties();draw()});
+$('controls').querySelectorAll('[data-delete-plane]').forEach(e=>e.onclick=()=>deleteWall(e.dataset.deletePlane,+e.dataset.deleteIndex));
+$('controls').querySelectorAll('[data-step]').forEach(e=>{e.disabled=+e.dataset.step===1?state[e.dataset.planeCount].length>=MAX_SURFACES:state[e.dataset.planeCount].length<=0;e.onclick=()=>count(e.dataset.planeCount,state[e.dataset.planeCount].length+Number(e.dataset.step))});
+$('controls').querySelectorAll('[data-quantity]').forEach(e=>{e.onchange=()=>count(e.dataset.quantity,e.value);e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();count(e.dataset.quantity,e.value)}}});
+$('controls').querySelectorAll('[data-snap]').forEach(e=>e.onchange=()=>{let [p,i]=e.dataset.snap.split(':'),w=state[p][+i];if(!e.value){let b=wallOrigin(p,+i);w.offset=p==='YZ'?b[0]:b[1];w.start=p==='YZ'?b[1]:b[0];w.snap=null}else{let [q,j,end]=e.value.split(':');w.snap={p:q,i:+j,end:+end}}choose(p,+i)});
+$('controls').querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{let v=e.valueAsNumber,k=e.dataset.k;if(!Number.isFinite(v)||Math.abs(v)>100000||(['length','height','thickness'].includes(k)&&v<1))return;state[e.dataset.p][+e.dataset.i][k]=k==='rotation'?Math.max(-180,Math.min(180,v)):v;active=e.dataset.p;selected=+e.dataset.i;let w=state[active][selected],s=$('controls').querySelectorAll('[data-summary]');for(const el of s)if(el.dataset.summary===active+':'+selected)el.textContent=w.length+' × '+w.height+' cm';refreshProperties();draw()})}
+function addAngled(){let target=['YZ','XZ'].includes(active)&&state[active][selected]?{p:active,i:selected}:['XZ','YZ'].map(p=>({p,i:state[p].length-1})).find(t=>t.i>=0);let p=target?target.p:'XZ';if(state[p].length>=MAX_SURFACES){alert('Bu düzlemde en fazla '+MAX_SURFACES+' duvar oluşturulabilir.');return}let i=state[p].length,w=def(p,i);w.rotation=target?Math.max(-180,Math.min(180,(state[p][target.i].rotation||0)+45)):45;if(target)w.snap={p:target.p,i:target.i,end:1};state[p].push(w);choose(p,i)}
+function depends(p,i,targetP,targetI){let seen=new Set();while(state[p]?.[i]){let key=p+':'+i;if(p===targetP&&i===targetI)return true;if(seen.has(key))return true;seen.add(key);let s=state[p][i].snap;if(!s)return false;p=s.p;i=s.i}return false}
+function snapField(p,i){let w=state[p][i];if(w.footprint)return '<div class="hint">Özel biçimli duvar: hizalama referansı sabit.</div>';let value=w.snap?w.snap.p+':'+w.snap.i+':'+w.snap.end:'';let options='<option value="">Serbest</option>';for(const q of ['YZ','XZ'])for(let j=0;j<state[q].length;j++){if(depends(q,j,p,i))continue;for(let e of [0,1]){let v=q+':'+j+':'+e;options+='<option value="'+v+'" '+(v===value?'selected':'')+'>'+q+'-'+(j+1)+(e?' Bitiş':' Başlangıç')+'</option>'}}return '<label class="snap-field">Snap<select data-snap="'+p+':'+i+'">'+options+'</select></label>'}
+function wallOrigin(p,i,seen=new Set()){let w=state[p][i],key=p+':'+i,origin=p==='YZ'?[w.offset,w.start,w.base]:p==='XZ'?[w.start,w.offset,w.base]:[w.start,w.base,w.offset];if(!w.snap||w.footprint||seen.has(key)||!state[w.snap.p]?.[w.snap.i])return origin;seen.add(key);let t=w.snap,other=state[t.p][t.i],o=wallOrigin(t.p,t.i,seen),r=(other.rotation||0)*Math.PI/180,dx=t.p==='XZ'?Math.cos(r):-Math.sin(r),dy=t.p==='XZ'?Math.sin(r):Math.cos(r);if(other.footprint){let f=other.footprint[t.end?(t.p==='XZ'?1:3):0],u=f[0]*(t.p==='XZ'?other.length:other.thickness),v=f[1]*(t.p==='XZ'?other.thickness:other.length);return [o[0]+u*Math.cos(r)-v*Math.sin(r),o[1]+u*Math.sin(r)+v*Math.cos(r),w.base]}return [o[0]+(t.end?other.length*dx:0),o[1]+(t.end?other.length*dy:0),w.base]}
+function boxes(){return P.flatMap(p=>state[p].map((w,i)=>{let o=wallOrigin(p,i),r=(p==='XY'?0:w.rotation||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r),d=p==='YZ'?[w.thickness,w.length,w.height]:p==='XZ'?[w.length,w.thickness,w.height]:[w.length,w.height,w.thickness];let [x,y,z]=d;let footprint=w.footprint||[[0,0],[1,0],[1,1],[0,1]],local=[...footprint.map(q=>[q[0]*x,q[1]*y,0]),...footprint.map(q=>[q[0]*x,q[1]*y,z])],v=local.map(([u,v,t])=>[o[0]+u*c-v*s,o[1]+u*s+v*c,o[2]+t]),lo=[0,1,2].map(k=>Math.min(...v.map(t=>t[k]))),hi=[0,1,2].map(k=>Math.max(...v.map(t=>t[k])));return {p,i,w,lo,hi,v,o,r,d}}))}
+function corners(w){return w.v}
+function draw(){refreshPieceTools();recordHistory();refreshContext();saveChanged();let a=boxes();if(currentView==='plan')drawTopPlan(a);if(currentView==='create')drawCreate();renderScene();$('stats').textContent=a.filter(w=>w.p!=='XY').length+' duvar · '+a.filter(w=>w.p==='XY').length+' yatay yüzey'}
+
+function drawTopPlan(a){
+ const sketch=roomSketch();
+ if(sketch)return technicalPlan(a,sketch);
+ $('roomInfo').hidden=true;
+
+const svg=$('plan'),W=1000,H=720,ink='#263d40',dim='#546b68',paper='#ffffff',blue='#b65e15',fmt=n=>Number(n.toFixed(2)).toLocaleString('tr-TR'),walls=a.filter(w=>w.p!=='XY'),pts=a.flatMap(corners),bounds=pts.length?[0,1].map(i=>[Math.min(...pts.map(p=>p[i])),Math.max(...pts.map(p=>p[i]))]):[[0,100],[0,100]],[[xmin,xmax],[ymin,ymax]]=bounds;
+let k=Math.min(710/Math.max(1,xmax-xmin),385/Math.max(1,ymax-ymin)),X=x=>500+(x-(xmin+xmax)/2)*k,Y=y=>365-(y-(ymin+ymax)/2)*k,L=X(xmin),R=X(xmax),T=Y(ymax),B=Y(ymin);
+let sheetPadTop=0,sheetPadLeft=0;let s='<rect width="1000" height="720" fill="#ffffff"/><rect x="10" y="10" width="980" height="700" rx="5" fill="none" stroke="#d7d8c9"/><g font-family="Arial, sans-serif" fill="'+ink+'"><text x="34" y="47" font-size="28" font-weight="700">ROOMSTUDIO / YERLEŞİM PLANI</text><text x="966" y="45" text-anchor="end" font-size="15" font-weight="700">KUŞ BAKIŞI • 2D</text><path d="M34 60H966" stroke="#d7d8c9"/>';
+const heights=walls.map(w=>w.w.height),heightText=!heights.length?'Duvar yüksekliği: —':Math.min(...heights)===Math.max(...heights)?'Duvar yüksekliği: '+fmt(heights[0])+' cm':'Duvar yükseklikleri: '+fmt(Math.min(...heights))+'–'+fmt(Math.max(...heights))+' cm';
+s+='<text x="966" y="83" text-anchor="end" font-size="13">'+heightText+'</text>';const header=s;s='';
+function line(x1,y1,x2,y2,c=dim,sw=1){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+sw+'" fill="none"/>'}
+function text(x,y,v,size=13,anchor='middle',rot=false,color=ink){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+color+'" '+(rot?'transform="rotate(-90 '+x+' '+y+')"':'')+' paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">'+v+'</text>'}
+function hdim(x1,x2,y,ref1,ref2,label,size=14){if(x2-x1<.001)return '';let a=X(x1),b=X(x2);return line(a,ref1,a,y+(y<ref1?-6:6),'#9cae9f',.8)+line(b,ref2,b,y+(y<ref2?-6:6),'#9cae9f',.8)+line(a,y,b,y)+line(a-3,y+4,a+3,y-4,dim,1.3)+line(b-3,y+4,b+3,y-4,dim,1.3)+text((a+b)/2,y-7,label,size)}
+function vdim(y1,y2,x,ref1,ref2,label,size=14){if(y2-y1<.001)return '';let a=Y(y2),b=Y(y1);return line(ref2,a,x+(x<ref2?-6:6),a,'#9cae9f',.8)+line(ref1,b,x+(x<ref1?-6:6),b,'#9cae9f',.8)+line(x,a,x,b)+line(x-4,a+3,x+4,a-3,dim,1.3)+line(x-4,b+3,x+4,b-3,dim,1.3)+text(x-8,(a+b)/2,label,size,'middle',true)}
+if(!a.length){s+='<text x="500" y="343" text-anchor="middle" font-size="22" fill="#546b68">Henüz oda oluşturulmadı</text><text x="500" y="375" text-anchor="middle" font-size="15" fill="#546b68">Oluştur aracıyla duvar ekleyebilirsin.</text>'}
+else{
+for(let w of [...a].sort((a,b)=>(a.p==='XY'?0:1)-(b.p==='XY'?0:1))){let [x,y]=w.lo,[u,v]=w.hi,sel=active===w.p&&selected===w.i,flat=w.p==='XY',color=sel?blue:ink;s+='<g data-wall="'+w.p+':'+w.i+'"><polygon points="'+corners(w).slice(0,4).map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" fill="'+(flat?(sel?'#f6d3a0':'#d9e8da'):color)+'" fill-opacity="'+(flat?.42:1)+'" stroke="'+color+'" stroke-width="'+(sel?1.7:.8)+'" '+(flat?'stroke-dasharray="5 3"':'')+'/></g>'}
+if(state.sketch?.graph)s+=featureSymbols(state.sketch.poly,state.sketch.graph,{T:state.sketch.dimensions[3]},X,Y,k,null,true);
+const fmtcm=n=>fmt(n)+' cm';
+const sets=[new Map(),new Map()];
+function addDim(axis,a,b,priority=0){let l=Math.min(a,b),r=Math.max(a,b);if(r-l<1e-6)return;let key=l.toFixed(6)+':'+r.toFixed(6);let old=sets[axis].get(key);if(!old||old.priority<priority)sets[axis].set(key,{l,r,priority})}
+// Reference dimensions: actual wall lengths and distances between reference faces.
+// Do not duplicate those with an extra overall bounding-box dimension or derived chain.
+if(state.sketch?.graph){
+ const q=state.sketch.poly;
+ q.forEach((p,i)=>{
+  const b=q[(i+1)%q.length];
+  if(Math.abs(p[1]-b[1])<1e-8)addDim(0,p[0],b[0],3);
+  if(Math.abs(p[0]-b[0])<1e-8)addDim(1,p[1],b[1],3);
+ });
+}else{
+for(let w of walls){if(Math.abs(w.r)>1e-8)continue;let [x,y]=w.lo,[u,v]=w.hi;if(w.p==='XZ')addDim(0,x,u,3);else addDim(1,y,v,3)}
+for(let w of walls){if(!isFixed(w.p,w.i)&&!w.w.snap)addDim(w.p==='YZ'?0:1,0,w.w.offset,2)}
+for(let w of a.filter(w=>w.p==='XY'&&!w.w.footprint)){addDim(0,w.lo[0],w.hi[0],1);addDim(1,w.lo[1],w.hi[1],1)}
+}
+function lanes(axis){let bands=[];let dims=[...sets[axis].values()].sort((a,b)=>a.priority-b.priority||(a.r-a.l)-(b.r-b.l)||a.l-b.l);for(let d of dims){let a=axis?Y(d.r):X(d.l),b=axis?Y(d.l):X(d.r),half=Math.max(24,fmtcm(d.r-d.l).length*3.9+8),mid=(a+b)/2,left=Math.min(a-6,mid-half),right=Math.max(b+6,mid+half);let i=bands.findIndex(l=>l.every(e=>right+7<e.left||left-7>e.right));if(i<0){i=bands.length;bands.push([])}bands[i].push({...d,left,right})}return bands}
+let hl=lanes(0),vl=lanes(1);
+// Expand the white sheet around the existing scale rather than drawing over walls or other labels.
+let padTop=Math.max(0,hl.length*34+38-(T-96)),padLeft=Math.max(0,vl.length*34+40-(L-35));
+let extraBottom=0,extraRight=0;
+for(let i=0;i<hl.length;i++)for(let d of hl[i])s+=hdim(d.l,d.r,T-24-i*34,T,T,fmtcm(d.r-d.l),d.priority===3?16:13);
+for(let i=0;i<vl.length;i++)for(let d of vl[i])s+=vdim(d.l,d.r,L-24-i*34,L,L,fmtcm(d.r-d.l),d.priority===3?16:13);
+// Store expansion for sheet assembly; all drawing and its dimensions are translated together.
+sheetPadTop=padTop;sheetPadLeft=padLeft;
+// True-length dimension parallel to each rotated wall, outside its thickness.
+let angledLabels=[];for(const w of walls.filter(w=>Math.abs(w.r)>1e-8&&(!state.sketch?.graph||Math.abs(Math.sin(2*w.r))>1e-7))){let p=w.v[0],q=w.v[w.p==='XZ'?1:3],x1=X(p[0]),y1=Y(p[1]),x2=X(q[0]),y2=Y(q[1]),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,mid=[(x1+x2)/2,(y1+y2)/2],th=w.v[w.p==='XZ'?3:1],side=(X(th[0])-x1)*nx+(Y(th[1])-y1)*ny;if(side>0){nx=-nx;ny=-ny}let off=23;while(angledLabels.some(a=>Math.hypot(a[0]-(mid[0]+nx*off),a[1]-(mid[1]+ny*off))<68)&&off<140)off+=24;let A=[x1+nx*off,y1+ny*off],B=[x2+nx*off,y2+ny*off],m=[(A[0]+B[0])/2+nx*9,(A[1]+B[1])/2+ny*9],rot=Math.atan2(dy,dx)*180/Math.PI;if(rot>90)rot-=180;if(rot<-90)rot+=180;angledLabels.push(m);s+=line(x1,y1,A[0],A[1],'#9cae9f',.8)+line(x2,y2,B[0],B[1],'#9cae9f',.8)+line(...A,...B)+line(A[0]-nx*4,A[1]-ny*4,A[0]+nx*4,A[1]+ny*4)+line(B[0]-nx*4,B[1]-ny*4,B[0]+nx*4,B[1]+ny*4)+'<text x="'+m[0]+'" y="'+m[1]+'" transform="rotate('+rot+' '+m[0]+' '+m[1]+')" text-anchor="middle" font-size="13" fill="'+ink+'" stroke="#ffffff" stroke-width="4" paint-order="stroke">'+fmtcm(Math.hypot(q[0]-p[0],q[1]-p[1]))+'</text>'}
+
+if(xmin<=0&&xmax>=0&&ymin<=0&&ymax>=0){s+='<circle cx="'+X(0)+'" cy="'+Y(0)+'" r="2.5" style="fill:#546b68"/>'+text(X(0)+7,Y(0)+14,'(0,0)',10,'start',false,dim)}
+}
+s+=planPieces(X,Y,k);const drawing=s;s='<path d="M34 663H966" stroke="#d7d8c9"/><rect x="35" y="678" width="15" height="11" fill="'+ink+'"/><text x="58" y="688" font-size="12">Duvar</text><rect x="150" y="678" width="15" height="11" fill="#d9e8da" stroke="#546b68" stroke-dasharray="3 2"/><text x="173" y="688" font-size="12">Yatay yüzey</text><rect x="295" y="678" width="15" height="11" fill="'+blue+'"/><text x="318" y="688" font-size="12">Seçili eleman</text><text x="966" y="688" text-anchor="end" font-size="12">Ölçüler: cm</text></g>';
+const footer=s;const pageW=1000+sheetPadLeft,pageH=720+sheetPadTop;const head=header.replace('width="1000" height="720"','width="'+pageW+'" height="'+pageH+'"').replace('width="980" height="700"','width="'+(pageW-20)+'" height="'+(pageH-20)+'"');s=head+'<g transform="translate('+sheetPadLeft+' '+sheetPadTop+')">'+drawing+'</g><g transform="translate(0 '+sheetPadTop+')">'+footer.replace('</g>','')+'</g></g>';planMap={x:X(0)+sheetPadLeft,y:Y(0)+sheetPadTop,w:pageW,h:pageH,k};const img=$('planImage'),error=$('planError');img.width=pageW;img.height=pageH;error.style.display='none';img.onload=()=>{img.style.display='block';error.style.display='none'};img.onerror=()=>{img.style.display='none';error.style.display='block';error.textContent='Teknik pafta görseli yüklenemedi. '+a.length+' yüzey mevcut.'};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+pageW+'" height="'+pageH+'" viewBox="0 0 '+pageW+' '+pageH+'">'+s+'</svg>');
+}
+const iso=$('iso'),gl=(()=>{try{return iso.getContext('webgl',{alpha:true,antialias:true,depth:true})}catch(_){return null}})(),pointers=new Map();
+let camera=null,frame=0,drag=false,down=null,prog,buf,loc;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=>a.map(v=>v*s),unit=a=>mul(a,1/(Math.hypot(...a)||1));
+function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+// Renderer-only colors. Project surfaces and serialized material data stay untouched.
+const sceneColors = (() => {
+  const styles = getComputedStyle(document.documentElement);
+  const rgb = name => styles.getPropertyValue('--'+name).trim().slice(1).match(/../g).map(x=>parseInt(x,16)/255);
+  return { frame:rgb('wood'),leaf:rgb('clay'),glass:rgb('model-glass'),grid:rgb('model-grid'),floor:rgb('sage'),wall:rgb('model-wall'),edge:rgb('model-edge'),
+    x:rgb('clay'),y:rgb('petrol'),z:rgb('model-z'),selection:rgb('orange') };
+})();
+function initGL(){if(!gl){$('webglStatus').textContent='WebGL bu cihazda açılamadı. Plan görünümü kullanılabilir.';return}try{prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 c;attribute float opacity;varying float alpha;uniform vec3 eye,right,up,forward;uniform vec4 lens;varying vec3 color;void main(){vec3 q=p-eye;float z=dot(q,forward);gl_Position=vec4(dot(q,right)*lens.x,dot(q,up)*lens.y,z*lens.z+lens.w,z);color=c;alpha=opacity;}'));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;varying float alpha;void main(){gl_FragColor=vec4(color,alpha);}'));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);buf=gl.createBuffer();loc={p:gl.getAttribLocation(prog,'p'),c:gl.getAttribLocation(prog,'c'),alpha:gl.getAttribLocation(prog,'opacity')};gl.vertexAttrib1f(loc.alpha,1);for(let k of ['eye','right','up','forward','lens'])loc[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);$('webglStatus').textContent='MODEL 01 · 4/4'}catch(e){prog=null;$('webglStatus').textContent='3D motoru başlatılamadı';console.error(e)}}
+// A short burst of slow high-DPI orbit events may use a smaller drawing
+// buffer. CSS coordinates, ray casting and the technical plan stay unchanged.
+let orbitTime=0,slowOrbit=0,orbitScale=1,restoreOrbit;
+function orbitFrame(){
+ if(devicePixelRatio>1.5){
+   const time=performance.now(),dt=time-orbitTime;
+   slowOrbit=dt>24&&dt<180?slowOrbit+1:0;orbitTime=time;
+   if(slowOrbit>=3)orbitScale=.85;
+   clearTimeout(restoreOrbit);
+   restoreOrbit=setTimeout(()=>{
+     slowOrbit=0;orbitTime=0;
+     if(orbitScale!==1){orbitScale=1;redraw()}
+   },190);
+ }
+ redraw();
+}
+function renderScene(){if(!gl||!prog||iso.hidden||!iso.clientWidth)return;let rect=iso.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1)*orbitScale,w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(iso.width!==w||iso.height!==h){iso.width=w;iso.height=h}let objs=roomSolids(boxes(),state.sketch),all=[[0,0,0],[100,100,0],...objs.flatMap(corners)],lo=[0,1,2].map(i=>Math.min(...all.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...all.map(p=>p[i]))),center=lo.map((v,i)=>(v+hi[i])/2),r=Math.max(70,Math.hypot(...sub(hi,lo))/2),aspect=w/h,tan=Math.tan(Math.PI/8),dist=r*1.22/Math.sin(Math.atan(tan*Math.min(1,aspect)))/zoom;
+let ca=Math.cos(angle),sa=Math.sin(angle),ce=Math.cos(elevation),se=Math.sin(elevation),out=[ce*ca,ce*sa,se],right=[-sa,ca,0],up=[-se*ca,-se*sa,ce],forward=mul(out,-1),target=add(center,add(mul(right,panX),mul(up,panY))),eye=add(target,mul(out,dist)),near=Math.max(.05,r*.0002),far=dist+r*30+Math.abs(panX)+Math.abs(panY);if(transformDrag){({eye,right,up,forward,tan,aspect,dist,near,far}=transformDrag.cam)}camera={eye,right,up,forward,tan,aspect,dist,rect,r,near,far};drawGizmo(right,up,forward);gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);for(let [k,v] of Object.entries({eye,right,up,forward}))gl.uniform3fv(loc[k],v);gl.uniform4fv(loc.lens,[1/(tan*aspect),1/tan,(far+near)/(far-near),-2*far*near/(far-near)]);
+let lines=[],tri=[],edges=[];function vertex(arr,p,c){arr.push(...p,...c)}function line(arr,a,b,c){vertex(arr,a,c);vertex(arr,b,c)}let extent=Math.max(r*2,150),step=Math.pow(10,Math.floor(Math.log10(extent/9))),grid=Math.ceil(extent/step)*step,cx=Math.round(center[0]/step)*step,cy=Math.round(center[1]/step)*step;const gridZ=lo[2]-.1;
+for(let i=-grid;i<=grid+.1;i+=step){
+ line(lines,[cx+i,cy-grid,gridZ],[cx+i,cy+grid,gridZ],sceneColors.grid);
+ line(lines,[cx-grid,cy+i,gridZ],[cx+grid,cy+i,gridZ],sceneColors.grid)
+}let al=Math.max(100,r*.65);line(lines,[0,0,.03],[al,0,.03],sceneColors.x);line(lines,[0,0,.04],[0,al,.04],sceneColors.y);line(lines,[0,0,0],[0,0,al],sceneColors.z);
+function batch(data,mode,alpha=false,key=null){
+ if(!data.length)return;
+ const n=alpha?7:6;
+ bindBatch(key,data,buf);
+ gl.enableVertexAttribArray(loc.p);gl.enableVertexAttribArray(loc.c);
+ gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,n*4,0);
+ gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,n*4,12);
+ if(alpha){gl.enableVertexAttribArray(loc.alpha);gl.vertexAttribPointer(loc.alpha,1,gl.FLOAT,false,28,24)}
+ gl.drawArrays(mode,0,data.length/n);
+}
+renderShell(objs,out,camera,lines,tri,edges,batch);
+drawTransformOverlay();
+}
+function drawGizmo(right,up,forward){let axes=[{name:'X',v:[1,0,0],color:'var(--model-x)'},{name:'Y',v:[0,1,0],color:'var(--petrol)'},{name:'Z',v:[0,0,1],color:'var(--model-z)'}].map(a=>({...a,x:55+34*dot(a.v,right),y:55-34*dot(a.v,up),depth:dot(a.v,forward)})).sort((a,b)=>b.depth-a.depth);let s='<circle cx="55" cy="55" r="3" style="fill:var(--deep)"/>';for(let a of axes){let dx=a.x-55,dy=a.y-55,l=Math.hypot(dx,dy),tx=a.x+(l>2?dx/l*9:0),ty=a.y+(l>2?dy/l*9:0);s+='<line x1="55" y1="55" x2="'+a.x+'" y2="'+a.y+'" stroke="'+a.color+'" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+a.x+'" cy="'+a.y+'" r="3.8" style="fill:'+a.color+'"/><text x="'+tx+'" y="'+ty+'" fill="'+a.color+'" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">'+a.name+'</text>'}$('gizmo').innerHTML=s}
+function handleSurfaceTap(best){if(transformDrag)return;if(!best){transformMode=null;propertyOpen=false;selected=-1;controls();refreshProperties();refreshContext();renderScene();return}choose(best.p,best.i)}
+function pick(x,y){if(!camera)return;let c=camera,dx=(x/c.rect.width*2-1)*c.aspect*c.tan,dy=(1-y/c.rect.height*2)*c.tan,ray=unit(add(c.forward,add(mul(c.right,dx),mul(c.up,dy)))),best=null,dist=Infinity;for(let o of boxes()){let co=Math.cos(o.r),si=Math.sin(o.r),e=sub(c.eye,o.o),eye=[e[0]*co+e[1]*si,-e[0]*si+e[1]*co,e[2]],d=[ray[0]*co+ray[1]*si,-ray[0]*si+ray[1]*co,ray[2]],t0=0,t1=Infinity;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-9){if(eye[i]<0||eye[i]>o.d[i]){t1=-1;break}}else{let a=-eye[i]/d[i],b=(o.d[i]-eye[i])/d[i];t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b))}}if(t1>=t0&&o.w.footprint){let f=o.w.footprint.map(q=>[q[0]*o.d[0],q[1]*o.d[1]]);for(let j=0;j<4;j++){let a=f[j],b=f[(j+1)%4],u=b[0]-a[0],v=b[1]-a[1],n=u*(eye[1]-a[1])-v*(eye[0]-a[0]),m=u*d[1]-v*d[0];if(Math.abs(m)<1e-9){if(n<0){t1=-1;break}}else if(m>0)t0=Math.max(t0,-n/m);else t1=Math.min(t1,-n/m)}}if(t1>=t0&&t0<dist){dist=t0;best=o}}handleSurfaceTap(best)}
+function local(e){let r=iso.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,pan:e.shiftKey||e.button===1||e.button===2}}
+function pair(){let a=[...pointers.values()];return a.length>=2?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:null}
+function pan(dx,dy){if(!camera)return;let k=2*camera.dist*camera.tan/camera.rect.height;panX-=dx*k;panY+=dy*k}
+function zoomBy(f){zoom=clamp(zoom*f,.15,15)}
+function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;renderScene()})}
+iso.addEventListener('pointerdown',e=>{if(transformDrag)return;if(e.pointerType==='mouse'&&e.button>2)return;e.preventDefault();let p=local(e);if(!pointers.size){drag=false;down=p}pointers.set(e.pointerId,p);try{iso.setPointerCapture(e.pointerId)}catch(_){}if(pointers.size>1){drag=true;}});
+iso.addEventListener('pointermove',e=>{let old=pointers.get(e.pointerId);if(!old)return;e.preventDefault();let before=pair(),p=local(e),dx=p.x-old.x,dy=p.y-old.y;p.pan=old.pan;pointers.set(e.pointerId,p);let after=pair();if(before&&after){drag=true;if(before.d>2)zoomBy(after.d/before.d);pan(after.x-before.x,after.y-before.y)}else{if(down&&Math.hypot(p.x-down.x,p.y-down.y)>3){drag=true;}if(!drag)return;if(old.pan)pan(dx,dy);else{angle-=dx*.012;elevation=clamp(elevation+dy*.012,-1.48,1.48)}}orbitFrame()});
+function release(e,cancel=false){if(!pointers.has(e.pointerId))return;let p=local(e);pointers.delete(e.pointerId);if(!pointers.size&&!drag&&!cancel)pick(p.x,p.y)}
+iso.addEventListener('pointerup',e=>release(e));iso.addEventListener('pointercancel',e=>release(e,true));iso.addEventListener('lostpointercapture',e=>release(e,true));iso.addEventListener('wheel',e=>{e.preventDefault();if(transformDrag)return;zoomBy(Math.exp(-clamp(e.deltaY,-180,180)*.005));redraw()},{passive:false});iso.addEventListener('contextmenu',e=>e.preventDefault());
+function resetCamera(){angle=-.8;elevation=.58;zoom=1;panX=panY=0;redraw()}
+$('resetView').onclick=()=>{if(currentView==='3d')resetCamera();else if(currentView==='create'){fitCreate();drawCreate()}else setPlanZoom(1)};
+let currentView='3d',propertyOpen=false,createPoints=[],createTransform=null,createReturn='3d';function showView(v){if(v==='3d'&&!prog)v='plan';cancelTransform();transformMode=null;currentView=v;document.querySelector?.('.inspector')?.removeAttribute('inert');$('createView').hidden=true;$('createTool').classList.toggle('active',false);$('selectTool').classList.toggle('active',true);let is3=v==='3d';$('wallMode').hidden=!is3;$('planTools').hidden=is3||!roomSketch();$('roomInfo').hidden=is3||!roomSketch();$('webglStatus').removeAttribute('hidden');for(const id of ['iso','gizmo']){const el=$(id);if(is3)el.removeAttribute('hidden');else el.setAttribute('hidden','')} $('plan').style.display=is3?'none':'block';$('webglStatus').style.display=is3?'':'none';$('webglStatus').textContent=prog?'MODEL 01 · 4/4':'WEBGL KULLANILAMIYOR';$('view3d').classList.toggle('active',is3);$('viewPlan').classList.toggle('active',!is3);$('view3d').setAttribute('aria-pressed',String(is3));$('viewPlan').setAttribute('aria-pressed',String(!is3));$('gestureHint').textContent=is3?'Sürükle: döndür · İki parmak: yakınlaştır':'Kuş bakışı · Ölçüler cm';refreshProperties();draw();redraw()}
+function updateExpand(){
+ const button=$('expand'),full=document.body.classList.contains('focus-mode');
+ button.title=full?'Tam ekrandan çık':'Tam ekran';
+ button.setAttribute('aria-label',button.title);
+ button.setAttribute('aria-pressed',String(full));
+}
+$('view3d').onclick=()=>showView('3d');$('viewPlan').onclick=()=>showView('plan');$('expand').onclick=()=>{document.body.classList.toggle('focus-mode');updateExpand();redraw()};window.addEventListener('resize',redraw);if(window.ResizeObserver)new ResizeObserver(redraw).observe(iso);
+
+function refreshProperties(){let panel=$('objectProperties'),w=state[active]?.[selected];panel.hidden=!(propertyOpen&&currentView==='3d'&&w);$('propertiesTool').classList.toggle('active',!panel.hidden);if(panel.hidden)return;$('propertyTitle').textContent=(active==='XY'?'Zemin':'Duvar')+' · Özellikler';let p=active,i=selected,o=wallOrigin(p,i),fmt=n=>Math.round(n*1000)/1000;function row(label,k,value,disabled=false){return '<label class="property-row"><span>'+label+'</span><input type="number" step="any" inputmode="decimal" data-prop="'+k+'" value="'+fmt(value)+'" '+(disabled?'disabled':'')+'></label>'}
+let s=row('Uzunluk (cm)','length',w.length)+row(p==='XY'?'Genişlik (cm)':'Yükseklik (cm)','height',w.height)+row('Kalınlık (cm)','thickness',w.thickness)+(p==='XY'?'':row('Açı (°)','rotation',w.rotation||0))+'<div class="property-position">Konum (cm)</div>'+row('X','posX',o[0],isFixed(p,i)||!!w.snap)+row('Y','posY',o[1],isFixed(p,i)||!!w.snap)+row('Z','posZ',o[2],isFixed(p,i))+(p!=='XY'&&!isFixed(p,i)?'<div class="property-snap">'+snapField(p,i)+'</div>':'')+(isFixed(p,i)?'<div class="property-position">Orijine sabit</div>':'')+'<button class="property-delete" id="propertyDelete">Sil</button>';
+let fields=$('propertyFields');fields.innerHTML=s;fields.querySelectorAll('[data-prop]').forEach(e=>e.oninput=()=>{let v=e.valueAsNumber,k=e.dataset.prop;if(!Number.isFinite(v)||Math.abs(v)>100000||(['length','height','thickness'].includes(k)&&v<1))return;if(k.startsWith('pos')){let idx={posX:0,posY:1,posZ:2}[k],key=(p==='YZ'?['offset','start','base']:p==='XZ'?['start','offset','base']:['start','base','offset'])[idx];w[key]=v}else w[k]=k==='rotation'?Math.max(-180,Math.min(180,v)):v;controls();draw()});fields.querySelectorAll('[data-snap]').forEach(e=>e.onchange=()=>{if(!e.value){let b=wallOrigin(p,i);w.offset=p==='YZ'?b[0]:b[1];w.start=p==='YZ'?b[1]:b[0];w.snap=null}else{let [q,j,end]=e.value.split(':');w.snap={p:q,i:+j,end:+end}}choose(p,i)});fields.querySelectorAll('#propertyDelete').forEach(e=>e.onclick=()=>deleteWall(p,i))}
+function pointCandidates(){return boxes().filter(w=>w.p!=='XY').flatMap(w=>[0,1].map(end=>{let v=w.v[end?(w.p==='XZ'?1:3):0];return {x:v[0],y:v[1],snap:{p:w.p,i:w.i,end}}}))}
+function fitCreate(){let pts=[[0,0,0],[600,400,0],...boxes().flatMap(corners)],xmin=Math.min(...pts.map(p=>p[0])),xmax=Math.max(...pts.map(p=>p[0])),ymin=Math.min(...pts.map(p=>p[1])),ymax=Math.max(...pts.map(p=>p[1])),k=Math.min(680/Math.max(100,xmax-xmin),450/Math.max(100,ymax-ymin)),cx=(xmin+xmax)/2,cy=(ymin+ymax)/2;createTransform={k,cx,cy}}
+function drawCreate(){if(!createTransform)fitCreate();let {k,cx,cy}=createTransform,X=x=>400+(x-cx)*k,Y=y=>280-(y-cy)*k;let span=800/k,step=Math.pow(10,Math.floor(Math.log10(span/12))),loX=cx-400/k,hiX=cx+400/k,loY=cy-280/k,hiY=cy+280/k;let s='<rect width="800" height="560" fill="#263d40"/>';for(let x=Math.ceil(loX/step)*step;x<=hiX;x+=step)s+='<path d="M'+X(x)+' 0V560" stroke="#39564e"/>';for(let y=Math.ceil(loY/step)*step;y<=hiY;y+=step)s+='<path d="M0 '+Y(y)+'H800" stroke="#39564e"/>';s+='<path d="M0 '+Y(0)+'H800" stroke="#f2858b"/><path d="M'+X(0)+' 0V560" stroke="#65d4ac"/>';
+for(let w of boxes().sort((a,b)=>(a.p==='XY'?0:1)-(b.p==='XY'?0:1)))s+='<polygon points="'+w.v.slice(0,4).map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" fill="'+(w.p==='XY'?'#527e70':'#89bfa8')+'" stroke="#c3dec8"/>';for(let p of pointCandidates())s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="5" style="fill:#65d4ac" stroke="#263d40"/>';
+if(createPoints.length===2){let [a,b]=createPoints;s+='<path d="M'+X(a.x)+' '+Y(a.y)+'L'+X(b.x)+' '+Y(b.y)+'" stroke="#ffbf69" stroke-width="3" stroke-dasharray="8 5"/>'}createPoints.forEach((p,i)=>{s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="7" style="fill:#ffbf69"/><text x="'+(X(p.x)+10)+'" y="'+(Y(p.y)-10)+'" fill="#fff" font-size="17">P'+(i+1)+'</text>'});s+='<text x="15" y="25" font-size="16" fill="#dcebd9">ÜST GÖRÜNÜŞ</text><text x="785" y="25" text-anchor="end" font-size="14" fill="#dcebd9">Izgara '+step+' cm</text>';$('createGrid').innerHTML=s;updateCreateStatus()}
+function updateCreateStatus(){let a=createPoints[0],b=createPoints[1],l=a&&b?Math.hypot(b.x-a.x,b.y-a.y):0,ang=a&&b?Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI:0;$('createPrompt').textContent=!a?'1 · Başlangıç noktasına dokun':!b?'2 · Bitiş noktasına dokun':'3 · Ölçüleri kontrol et ve oluştur';$('createLength').textContent=a&&b?'W: '+l.toFixed(2)+' cm · X eksenine açı: '+ang.toFixed(2)+'°':'';$('createConfirm').disabled=l<1}
+function syncPointInputs(){for(let i=0;i<2;i++)for(let axis of ['x','y'])$('p'+(i+1)+axis).value=createPoints[i]?String(Math.round(createPoints[i][axis]*1000)/1000):''}
+function createClick(e){let rect=$('createGrid').getBoundingClientRect(),scale=Math.min(rect.width/800,rect.height/560),px=(e.clientX-rect.left-(rect.width-800*scale)/2)/scale,py=(e.clientY-rect.top-(rect.height-560*scale)/2)/scale;if(px<0||px>800||py<0||py>560)return;let {k,cx,cy}=createTransform,x=cx+(px-400)/k,y=cy-(py-280)/k,best=null,dist=20;for(let p of pointCandidates()){let d=Math.hypot(p.x-x,p.y-y)*k*scale;if(d<dist){dist=d;best=p}}let p=best||{x:Math.round(x),y:Math.round(y)};if(createPoints.length===2)createPoints=[];createPoints.push(p);syncPointInputs();drawCreate()}
+function readPointInputs(){let p=[];for(let i=1;i<=2;i++){let x=$('p'+i+'x').valueAsNumber,y=$('p'+i+'y').valueAsNumber;if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x)>100000||Math.abs(y)>100000)break;let old=createPoints[i-1];p.push(old&&Math.abs(old.x-x)<.001&&Math.abs(old.y-y)<.001?old:{x,y})}createPoints=p;drawCreate()}
+function startCreate(){closeProjectMenu();cancelTransform();transformMode=null;if(currentView!=='create')createReturn=currentView;currentView='create';document.querySelector?.('.inspector')?.setAttribute('inert','');propertyOpen=false;refreshProperties();for(let id of ['iso','gizmo','webglStatus'])$(id).setAttribute('hidden','');$('plan').style.display='none';$('createView').hidden=false;$('view3d').classList.toggle('active',false);$('viewPlan').classList.toggle('active',false);$('createTool').classList.toggle('active',true);$('selectTool').classList.toggle('active',false);$('gestureHint').textContent='Oluştur · İki nokta seç';createPoints=[];fitCreate();syncPointInputs();drawCreate();refreshContext()}
+function finishCreate(){let [a,b]=createPoints;if(!a||!b)return;if(a.snap){let target=pointCandidates().find(t=>t.snap.p===a.snap.p&&t.snap.i===a.snap.i&&t.snap.end===a.snap.end);if(!target||Math.hypot(target.x-a.x,target.y-a.y)>.001){alert('Snap hedefi değişti. Noktaları yeniden seç.');return}}let l=Math.hypot(b.x-a.x,b.y-a.y),H=$('createH').valueAsNumber,T=$('createT').valueAsNumber;if(l<1||l>100000||!Number.isFinite(H)||H<1||H>100000||!Number.isFinite(T)||T<1||T>100000){alert('Geçerli uzunluk, yükseklik ve kalınlık gir.');return}let theta=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,p=Math.abs(b.x-a.x)>=Math.abs(b.y-a.y)?'XZ':'YZ';if(state[p].length>=MAX_SURFACES)p=p==='XZ'?'YZ':'XZ';if(state[p].length>=MAX_SURFACES){alert('Dikey duvar sınırına ulaşıldı.');return}let i=state[p].length,w=def(p,i);w.fixed=false;w.start=p==='XZ'?a.x:a.y;w.offset=p==='XZ'?a.y:a.x;w.length=l;w.height=H;w.thickness=T;w.rotation=((theta-(p==='YZ'?90:0)+540)%360)-180;w.snap=a.snap||null;state[p].push(w);propertyOpen=false;showView('3d');choose(p,i)}
+$('selectTool').onclick=()=>showView('3d');$('closeProperties').onclick=()=>{propertyOpen=false;refreshProperties()};$('createGrid').addEventListener('click',createClick);$('createUndo').onclick=()=>{createPoints=[];syncPointInputs();drawCreate()};$('createCancel').onclick=()=>showView(createReturn);$('createConfirm').onclick=finishCreate;for(let id of ['p1x','p1y','p2x','p2y'])$(id).onchange=readPointInputs;
+
+// Session history: full model snapshots, with numeric input coalesced per editing session.
+const HISTORY_LIMIT=40,undoStack=[],redoStack=[];let historyLast=JSON.stringify(state),historyField=null,restoringHistory=false;
+function recordHistory(){let next=JSON.stringify(state);if(next===historyLast)return;if(!restoringHistory){let field=typeof document.activeElement==='object'&&document.activeElement?.matches?.('input[data-k],input[data-prop]')?document.activeElement:null;if(!field||field!==historyField){undoStack.push(historyLast);if(undoStack.length>HISTORY_LIMIT)undoStack.shift()}historyField=field;redoStack.length=0}historyLast=next}
+function refreshContext(){let w=currentView==='3d'&&state[active]?.[selected];if(!w)transformMode=null;refreshTransformUI();$('contextLabel').textContent=w?(active==='XY'?'Zemin':'Duvar')+(isFixed(active,selected)?' · Orijine sabit':w.snap?' · Snap':' · Seçili'):'İşlem geçmişi';$('copyTool').hidden=!w;$('deleteTool').hidden=!w;$('copyTool').disabled=!w||state[active].length>=MAX_SURFACES;$('undoTool').disabled=!undoStack.length||currentView==='create';$('redoTool').disabled=!redoStack.length||currentView==='create'}
+function restoreHistory(from,to){cancelTransform();if(currentView==='create'||!from.length)return;let target=readLocal(from.pop());to.push(JSON.stringify(state));if(to.length>HISTORY_LIMIT)to.shift();historyField=null;restoringHistory=true;try{state=target;selected=Math.min(selected,state[active].length-1);propertyOpen=false;controls();refreshProperties();draw()}finally{restoringHistory=false}}
+function duplicateSelected(){let p=active,i=selected,w=state[p]?.[i];if(currentView!=='3d'||!w||state[p].length>=MAX_SURFACES)return;let o=wallOrigin(p,i),copy={...w,fixed:false,snap:null};if(p==='YZ'){copy.offset=o[0]+20;copy.start=o[1];copy.base=o[2]}else if(p==='XZ'){copy.start=o[0];copy.offset=o[1]+20;copy.base=o[2]}else{copy.start=o[0];copy.base=o[1];copy.offset=o[2]+20}if(['offset','start','base'].some(k=>Math.abs(copy[k])>100000)){alert('Kopya koordinatı sınır dışında.');return}state[p].push(copy);choose(p,state[p].length-1)}
+$('undoTool').onclick=()=>restoreHistory(undoStack,redoStack);$('redoTool').onclick=()=>restoreHistory(redoStack,undoStack);$('copyTool').onclick=duplicateSelected;$('deleteTool').onclick=()=>deleteWall(active,selected);
+document.addEventListener?.('focusout',()=>{historyField=null});
+// World-axis transform: preview in memory, one committed history entry per drag.
+let transformMode=null,transformAxis=0,transformDrag=null,transformHandles={},transformPivot=-1,transformSign=1,transformObject=null;
+const axisColors=['#f2858b','#65d4ac','#78b8ff'],axisNames=['X','Y','Z'];
+function transformTarget(){return currentView==='3d'?state[active]?.[selected]:null}
+function transformAllowed(mode,axis,p=active,i=selected){let w=state[p]?.[i];return !!w&&(mode==='rotate'?p!=='XY':!isFixed(p,i)&&(!w.snap||axis===2))}
+function positionKey(p,axis){return (p==='YZ'?['offset','start','base']:p==='XZ'?['start','offset','base']:['start','base','offset'])[axis]}
+function pivotLocal(p,w,index){let x=p==='YZ'?w.thickness:w.length,y=p==='YZ'?w.length:w.thickness;if(w.footprint){let j=(p==='YZ'?[0,1,3,2]:[0,3,1,2])[index]??0,q=w.footprint[j];return [q[0]*x,q[1]*y]}return (p==='YZ'?[[0,0],[x,0],[0,y],[x,y],[x/2,y/2]]:[[0,0],[0,y],[x,0],[x,y],[x/2,y/2]])[index]||[0,0]}
+function rotateXY(v,angle){let a=angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c]}
+function canPivot(p,i,index){return !!state[p]?.[i]&&p!=='XY'&&Number.isInteger(index)&&index>=0&&index<4&&(index===0||(!isFixed(p,i)&&!state[p][i].snap))}
+function selectedPivot(p,i,index=transformPivot){let w=state[p][i],o=wallOrigin(p,i),v=rotateXY(pivotLocal(p,w,index),w.rotation||0);return [o[0]+v[0],o[1]+v[1],o[2]]}
+function transformResult(mode,axis,p,i,original,delta,index=transformPivot){if(!Number.isFinite(delta)||!transformAllowed(mode,axis,p,i))return null;if(mode==='rotate'){if(!canPivot(p,i,index))return null;let old=original.rotation||0,rotation=((old+delta+180)%360+360)%360-180,patch={rotation};if(index!==0){let local=pivotLocal(p,original,index),a=rotateXY(local,old),b=rotateXY(local,rotation);for(let j=0;j<2;j++){let key=positionKey(p,j),v=original[key]+a[j]-b[j];if(Math.abs(v)>100000)return null;patch[key]=v}}return patch}let key=positionKey(p,axis),v=original[key]+delta;if(Math.abs(v)>100000)return null;return {[key]:v}}
+function refreshSign(){for(let [id,sign] of [['transformPlus',1],['transformMinus',-1]]){let e=$(id);e.classList.toggle('active',transformSign===sign);e.setAttribute('aria-pressed',String(transformSign===sign))}}
+function resetTransformValue(){$('transformValue').value='';transformSign=1;refreshSign()}
+function setTransformSign(sign){let e=$('transformValue'),v=e.valueAsNumber;transformSign=sign;if(Number.isFinite(v)&&v!==0)e.value=String(sign*Math.abs(v));refreshSign()}
+function signedTransformValue(){let v=$('transformValue').valueAsNumber;return v<0?v:transformSign*Math.abs(v)}
+function selectRotationEdge(index){if(transformMode!=='rotate'||transformDrag||!canPivot(active,selected,index))return false;transformPivot=index;resetTransformValue();refreshTransformUI();renderScene();return true}
+// SVGElement does not reflect HTMLElement.hidden into the hidden attribute.
+function showTransformOverlay(visible){let svg=$('transformOverlay');if(visible){svg.removeAttribute('hidden');svg.style.display='block'}else{svg.setAttribute('hidden','');svg.style.display='none'}}
+function refreshTransformUI(){let w=transformTarget(),canMove=!!w&&[0,1,2].some(i=>transformAllowed('move',i)),canRotate=!!w&&transformAllowed('rotate',2)&&!!gl&&!!prog;$('moveTool').hidden=!w;$('rotateTool').hidden=!w;$('moveTool').disabled=!canMove;$('rotateTool').disabled=!canRotate;if((transformMode==='move'&&!canMove)||(transformMode==='rotate'&&!canRotate)||!w)transformMode=null;if(transformMode==='move'&&!transformAllowed('move',transformAxis))transformAxis=[0,1,2].find(i=>transformAllowed('move',i))??0;
+$('moveTool').classList.toggle('active',transformMode==='move');$('rotateTool').classList.toggle('active',transformMode==='rotate');$('transformPanel').hidden=!transformMode;showTransformOverlay(!!transformMode&&!!gl&&!!prog);
+if(w!==transformObject){transformObject=w;transformPivot=-1;resetTransformValue()}if(!canPivot(active,selected,transformPivot))transformPivot=-1;
+let waiting=transformMode==='rotate'&&transformPivot<0;for(let id of ['transformValue','transformPlus','transformMinus','transformApply'])$(id).disabled=waiting;
+for(let i=0;i<3;i++){let e=$('axis'+axisNames[i]);e.hidden=transformMode==='rotate';e.disabled=!transformAllowed('move',i);e.classList.toggle('active',i===transformAxis)}
+$('transformValue').placeholder=transformMode==='rotate'?'Δ °':'Δ cm';$('transformHint').textContent=transformMode==='rotate'?(waiting?(w&&(w.snap||isFixed(active,selected))?'Sarı bağlantı kenarına dokun. Diğer kenarlar bağlantıyı korumak için kilitli.':'Dönmek istediğin sarı dikey kenara dokun.'):'Seçili parlak sarı kenar etrafında döndür. Halkayı sürükle veya açı gir.'):'Global '+axisNames[transformAxis]+' · cm';}
+function setTransformMode(mode){cancelTransform();if(transformMode===mode)transformMode=null;else{transformMode=mode;transformPivot=-1;propertyOpen=false;refreshProperties()}resetTransformValue();refreshTransformUI();renderScene()}
+function projectWorld(point,c){let q=sub(point,c.eye),z=dot(q,c.forward);if(z<=.001)return null;return [c.rect.width*(.5+dot(q,c.right)/(2*z*c.tan*c.aspect)),c.rect.height*(.5-dot(q,c.up)/(2*z*c.tan))]}
+function screenRay(x,y,c){return unit(add(c.forward,add(mul(c.right,(x/c.rect.width*2-1)*c.aspect*c.tan),mul(c.up,(1-y/c.rect.height*2)*c.tan))))}
+function rayAxisParameter(x,y,c,pivot,axis){let d=screenRay(x,y,c),e=[0,0,0];e[axis]=1;let q=sub(c.eye,pivot),b=dot(d,e),den=1-b*b;return den<.005?null:(dot(q,e)-b*dot(q,d))/den}
+function rayPlaneAngle(x,y,c,pivot){let d=screenRay(x,y,c);if(Math.abs(d[2])<.01)return null;let t=(pivot[2]-c.eye[2])/d[2];if(t<=0)return null;let q=sub(add(c.eye,mul(d,t)),pivot);return Math.hypot(q[0],q[1])<.001?null:Math.atan2(q[1],q[0])*180/Math.PI}
+function drawTransformOverlay(){let svg=$('transformOverlay'),w=transformTarget();transformHandles={};if(!transformMode||!w||!camera){showTransformOverlay(false);return}let c=camera;showTransformOverlay(true);svg.setAttribute('width',c.rect.width);svg.setAttribute('height',c.rect.height);svg.setAttribute('viewBox','0 0 '+c.rect.width+' '+c.rect.height);let s='',edgeHits='';
+if(transformMode==='rotate'){
+for(let index=0;index<4;index++){if(!canPivot(active,selected,index))continue;let origin=selectedPivot(active,selected,index),top=[origin[0],origin[1],origin[2]+w.height],a=projectWorld(origin,c),b=projectWorld(top,c);if(!a||!b)continue;let path='M'+a.join(' ')+'L'+b.join(' '),chosen=index===transformPivot;
+s+='<path d="'+path+'" stroke="#0b1420" stroke-width="'+(chosen?9:6)+'" stroke-linecap="round" fill="none"/><path d="'+path+'" stroke="'+(chosen?'#fff06a':'#eab85a')+'" stroke-width="'+(chosen?7:4)+'" stroke-linecap="round" fill="none"/>';
+// Hits are placed above the ring, so a highlighted edge is always selectable.
+edgeHits+='<path class="edge-hit" data-edge="'+index+'" d="'+path+'" stroke="transparent" stroke-width="26" fill="none"/>';
+}
+if(transformPivot<0){svg.innerHTML=s+edgeHits;return}
+}
+let pivot=transformMode==='rotate'?selectedPivot(active,selected):wallOrigin(active,selected);if(transformMode==='rotate')pivot[2]+=w.height/2;let p=projectWorld(pivot,c);if(!p){svg.innerHTML=s+edgeHits;return}let depth=dot(sub(pivot,c.eye),c.forward),scale=2*depth*c.tan/c.rect.height,rad=scale*62;
+if(transformMode==='move'){for(let i=0;i<3;i++){if(!transformAllowed('move',i))continue;for(let sign of [-1,1]){let v=pivot.slice();v[i]+=rad*sign;let q=projectWorld(v,c);if(!q)continue;let dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);if(l<14)continue;let ux=dx/l,uy=dy/l,col=axisColors[i],a=[p[0]+ux*10,p[1]+uy*10],b=[q[0]-ux*9,q[1]-uy*9];s+='<path d="M'+a.join(' ')+'L'+q.join(' ')+'" stroke="'+col+'" stroke-width="3" fill="none"/><path d="M'+q.join(' ')+'L'+(b[0]-uy*5)+' '+(b[1]+ux*5)+'L'+(b[0]+uy*5)+' '+(b[1]-ux*5)+'Z" fill="'+col+'"/><text x="'+(q[0]+ux*12)+'" y="'+(q[1]+uy*12)+'" fill="'+col+'" font-size="12" text-anchor="middle" dominant-baseline="central">'+ (sign<0?'−':'+')+axisNames[i]+'</text><path class="handle" data-axis="'+i+'" d="M'+a.join(' ')+'L'+q.join(' ')+'" stroke="transparent" stroke-width="28" fill="none"/>';transformHandles[i]={pivot:pivot.slice()}}}}
+else{let pts=[];for(let i=0;i<=72;i++){let t=i*Math.PI/36;pts.push(projectWorld([pivot[0]+rad*Math.cos(t),pivot[1]+rad*Math.sin(t),pivot[2]],c))}if(pts.every(Boolean)){let d='M'+pts.map(x=>x.join(' ')).join('L')+'Z';s+='<path d="'+d+'" fill="none" stroke="#78b8ff" stroke-width="3"/><path class="handle" data-axis="2" d="'+d+'" fill="none" stroke="transparent" stroke-width="28"/>';transformHandles[2]={pivot:pivot.slice()}}}
+s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" style="fill:#e5edf5"/>';svg.innerHTML=s+edgeHits;}
+function applyTransform(delta){let w=transformTarget();if(!w||!transformMode||transformDrag)return false;let result=transformResult(transformMode,transformAxis,active,selected,w,delta);if(!result)return false;historyField=null;Object.assign(w,result);controls();refreshProperties();draw();return true}
+function startTransformDrag(e){let edge=e.target?.dataset?.edge;if(edge!==undefined){e.preventDefault();e.stopPropagation();selectRotationEdge(Number(edge));return}let axis=Number(e.target?.dataset?.axis);if(!Number.isInteger(axis)||!transformHandles[axis]||transformDrag||pointers.size)return;e.preventDefault();e.stopPropagation();let c={...camera,rect:iso.getBoundingClientRect()},pivot=transformHandles[axis].pivot,x=e.clientX-c.rect.left,y=e.clientY-c.rect.top,mode=transformMode,t=mode==='rotate'?rayPlaneAngle(x,y,c,pivot):rayAxisParameter(x,y,c,pivot,axis);if(t===null)return;let w=transformTarget();if(!w||!transformAllowed(mode,axis))return;transformAxis=axis;transformDrag={pointer:e.pointerId,p:active,i:selected,w,original:{...w},cam:c,pivot,mode,axis,pivotIndex:transformPivot,last:t,delta:0};try{$('transformOverlay').setPointerCapture(e.pointerId)}catch(_){}refreshTransformUI();document.querySelector?.('.inspector')?.setAttribute('inert','');}
+function moveTransformDrag(e){let d=transformDrag;if(!d||e.pointerId!==d.pointer)return;e.preventDefault();let x=e.clientX-d.cam.rect.left,y=e.clientY-d.cam.rect.top,t=d.mode==='rotate'?rayPlaneAngle(x,y,d.cam,d.pivot):rayAxisParameter(x,y,d.cam,d.pivot,d.axis);if(t===null)return;let step=t-d.last;if(d.mode==='rotate')step=((step+180)%360+360)%360-180;d.delta+=step;d.last=t;let delta=Math.round(d.delta*10)/10,result=transformResult(d.mode,d.axis,d.p,d.i,d.original,delta,d.pivotIndex);if(result){Object.assign(d.w,result);$('transformValue').value=String(delta);renderScene()}}
+function endTransformDrag(commit){let d=transformDrag;if(!d)return;transformDrag=null;document.querySelector?.('.inspector')?.removeAttribute('inert');if(!commit)Object.assign(d.w,d.original);historyField=null;resetTransformValue();if(commit){controls();refreshProperties();draw()}else renderScene()}
+function cancelTransform(){endTransformDrag(false)}
+$('moveTool').onclick=()=>setTransformMode('move');$('rotateTool').onclick=()=>setTransformMode('rotate');$('transformClose').onclick=()=>setTransformMode(transformMode);
+for(let i=0;i<3;i++)$('axis'+axisNames[i]).onclick=()=>{cancelTransform();transformAxis=i;refreshTransformUI()};
+$('transformPlus').onclick=()=>setTransformSign(1);$('transformMinus').onclick=()=>setTransformSign(-1);$('transformValue').oninput=()=>{let v=$('transformValue').valueAsNumber;if(Number.isFinite(v)&&v!==0){if(v<0)transformSign=-1;else if(transformSign<0)$('transformValue').value=String(-v);refreshSign()}};$('transformApply').onclick=()=>{let v=signedTransformValue();if(!applyTransform(v)){alert('Geçerli hareket miktarı gir veya nesne kilidini kontrol et.');return}resetTransformValue()};
+$('transformOverlay').addEventListener('pointerdown',startTransformDrag);$('transformOverlay').addEventListener('pointermove',moveTransformDrag);$('transformOverlay').addEventListener('pointerup',e=>{if(transformDrag?.pointer===e.pointerId)endTransformDrag(true)});for(let event of ['pointercancel','lostpointercapture'])$('transformOverlay').addEventListener(event,e=>{if(transformDrag?.pointer===e.pointerId)cancelTransform()});
+document.addEventListener?.('keydown',e=>{if(e.key==='Escape'){cancelTransform();transformMode=null;refreshTransformUI();renderScene()}});
+// Cancel a preview before any other control changes model or view.
+document.addEventListener?.('pointerdown',e=>{if(transformDrag&&e.target!==$('transformOverlay')&&!$('transformOverlay').contains(e.target))cancelTransform()},true);
+// Guided room creation — immutable draft until final confirmation.
+// Polygon vertices are CCW, interior on the left; outward is right.
+// For axis-aligned edges, store wall prisms without angle: horizontal/vertical extents
+// include convex corner fills, but not concave overlaps. Floor is disjoint rectangle tiles.
+let wizardPage=1,wizardShape='rect',wizardReturn='welcome',editPoly=null,editBase=null,editHistory=[],editPick=null,editMode=null,editPreview=null,editSpecKey='',editScreen=null,editDrag=null,editRedoStack=[],sketchChanged=false,sketchDrawerOpen=false,sketchScrollY=0,sketchLocked=false;
+const roomFields=['roomW','roomD','roomH','roomT','roomCutW','roomCutD'];
+function readBaseSpec(){let v=roomFields.map(id=>$(id).valueAsNumber);return roomSpec(wizardShape,...v)}
+function prepareEditor(){let spec=readBaseSpec(),key=JSON.stringify(spec.poly);if(key!==editSpecKey||!editPoly){editSpecKey=key;editBase=spec.poly.map(p=>p.slice());editPoly=cloneSketch(editBase);editHistory=[];editRedoStack=[];sketchChanged=false;editPick=null;editMode=null;editPreview=null;editDrag=null}return spec}
+function cloneSketch(poly=editPoly){return poly.map(p=>p.slice())}
+function sameSketch(a,b){return a.length===b.length&&a.every((p,i)=>len2(sub2(p,b[i]))<1e-7)}
+function readRoomSpec(){let spec=readBaseSpec();if(wizardPage>=3&&editPoly&&sketchChanged){spec.poly=simplifyPoly(editPoly);spec.area=polyArea(spec.poly);spec.edited=true}return spec}
+function checkedSketch(poly){validatePoly(poly);if(editGraph)graphModel(readBaseSpec(),poly,remapGraph(editDrag?.original||editPoly,poly,editGraph));let q=simplifyPoly(poly);validatePoly(q);let spec=readBaseSpec();editedRoomModel({...spec,poly:q,edited:true,area:polyArea(q)});return poly}
+function updateSketchChanged(){sketchChanged=!sameSketch(editPoly,editBase)}
+function pushSketch(previous,old=editGraph){if(sameSketch(previous,editPoly))return false;editHistory.push(snapshotRoom(previous,old));if(editHistory.length>60)editHistory.shift();editRedoStack=[];updateSketchChanged();return true}
+function commitSketch(next,pick=null){checkedSketch(next);let previous=cloneSketch(),old=editGraph;editGraph=remapGraph(editPoly,next,old);editPoly=cloneSketch(next);pushSketch(previous,old);sketchDrawerOpen=false;editPick=pick;editMode=null;editPreview=null;renderWizard();return true}
+function chooseEditTool(mode){sketchDrawerOpen=true;if(!editPick||((mode==='angle')!==(editPick.kind==='corner')))return;editMode=mode;let a=editPoly[editPick.i],b=editPoly[(editPick.i+1)%editPoly.length],L=len2(sub2(b,a));$('editWidth').value=String(Math.max(1,Math.min(100,Math.floor(L/3))));$('editDepth').value='50';$('editOffset').value=String(Math.max(0,Math.floor((L-Number($('editWidth').value))/2)));renderWizard()}
+function editCandidate(){let q=editBoundary(editPoly,editPick,editMode,$('editWidth').valueAsNumber,$('editDepth').valueAsNumber,$('editOffset').valueAsNumber);return checkedSketch(q)}
+function applyEdit(){try{commitSketch(editCandidate())}catch(e){$('wizardError').textContent=e.message}}
+function undoEdit(){restoreRoom(editHistory,editRedoStack)}
+function redoEdit(){restoreRoom(editRedoStack,editHistory)}
+function resetEditor(){if(!sameSketch(editPoly,editBase)){try{commitSketch(cloneSketch(editBase))}catch(err){$('wizardError').textContent=err.message}}else{editPick=null;editMode=null;renderWizard()}}
+let repairChoices=[];
+function cleanSketchOverlap(poly){let q=cloneSketch(poly),changed=true;while(changed&&q.length>3){changed=false;for(let i=0;i<q.length;i++){let a=q[(i+q.length-1)%q.length],b=q[i],c=q[(i+1)%q.length],u=sub2(b,a),v=sub2(c,b);if(len2(u)<1e-6||len2(v)<1e-6||(Math.abs(cross2(u,v))<1e-6&&u[0]*v[0]+u[1]*v[1]<0)){q.splice(i,1);changed=true;break}}}return q}
+function movedSketch(index,x,y,source=editPoly){if(!Number.isInteger(index)||index<0||index>=source.length||![x,y].every(Number.isFinite))throw Error('Geçerli bir nokta seç.');let q=cloneSketch(source);q[index]=[x,y];try{return {poly:checkedSketch(q),cleaned:false}}catch(error){let clean=cleanSketchOverlap(q);if(clean.length===q.length)throw error;return {poly:checkedSketch(clean),cleaned:true}}}
+function orthogonalCandidate(source,index,x,y,k,previous={}){
+if(!snapEnabled)return {p:[x,y],axes:{}};let n=source.length,neighbors=[(index+n-1)%n,(index+1)%n],p=[x,y],axes={};for(let axis=0;axis<2;axis++){let sorted=neighbors.map(i=>({i,v:source[i][axis],d:Math.abs(p[axis]-source[i][axis])*k})).sort((a,b)=>a.d-b.d);let hold=sorted.find(q=>q.i===previous[axis]&&q.d<=16),best=hold||sorted.find(q=>q.d<=10);if(best){p[axis]=best.v;axes[axis]=best.i}}return {p,axes}}
+function setSketchPoint(index,x,y,source=editPoly){if(!Number.isInteger(index)||index<0||index>=source.length||![x,y].every(Number.isFinite))throw Error('Geçerli bir nokta ve konum seç.');return movedSketch(index,x,y,source).poly}
+function applyPoint(){if(editPick?.kind!=='corner')return;try{let m=movedSketch(editPick.i,$('pointX').valueAsNumber,$('pointY').valueAsNumber);commitSketch(m.poly,m.cleaned?null:{...editPick})}catch(e){$('wizardError').textContent=e.message}}
+function deletePoint(){if(editPick?.kind!=='corner'||editPoly.length<=3)return;try{let q=cloneSketch();q.splice(editPick.i,1);commitSketch(cleanSketchOverlap(q))}catch(e){$('wizardError').textContent=e.message}}
+function edgeRepairOptions(poly,i){let n=poly.length;if(n<=3)return [];let a=poly[(i+n-1)%n],b=poly[i],c=poly[(i+1)%n],d=poly[(i+2)%n],u=sub2(b,a),v=sub2(d,c),den=cross2(u,v),opts=[];function offer(label,q){try{q=checkedSketch(cleanSketchOverlap(q));if(!opts.some(o=>sameSketch(simplifyPoly(o.poly),simplifyPoly(q))))opts.push({label,poly:q})}catch(_){}}
+if(Math.abs(den)>1e-8){let p=add2(a,scale2(u,cross2(sub2(c,a),v)/den));if(len2(sub2(p,b))+len2(sub2(p,c))<=4*(len2(u)+len2(v)+len2(sub2(c,b)))){let q=[];for(let j=0;j<n;j++){if(j===i)q.push(p);else if(j!==(i+1)%n)q.push(poly[j].slice())}offer('Komşu duvarları uzat',q)}}
+if(n>4)offer('Uçları doğrudan birleştir',poly.filter((_,j)=>j!==i&&j!==(i+1)%n));
+offer('İlk noktayı kaldır',poly.filter((_,j)=>j!==i));offer('Son noktayı kaldır',poly.filter((_,j)=>j!==(i+1)%n));return opts}
+function repairThumbnail(poly){let xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys),k=Math.min(140/Math.max(1,b-a),80/Math.max(1,d-c));return '<svg viewBox="0 0 160 100" aria-hidden="true"><polygon points="'+poly.map(p=>(80+(p[0]-(a+b)/2)*k)+','+(50-(p[1]-(c+d)/2)*k)).join(' ')+'" fill="#527e70" stroke="#c3dec8" stroke-width="2"/></svg>'}
+function closeRepair(){repairChoices=[];$('repairDialog').hidden=true;$('wizardNext').disabled=!!editMode}
+function chooseRepair(i){let q=repairChoices[i];if(!q)return;closeRepair();commitSketch(q.poly)}
+function deleteSelection(){if(editPick?.kind==='feature')return removeFeature();if(editDrag||!editPick||repairChoices.length)return;if(editPick.kind==='corner'){deletePoint();return}let opts=edgeRepairOptions(editPoly,editPick.i);if(!opts.length){$('wizardError').textContent='Bu çizgi oda sınırı korunarak silinemiyor.';return}if(opts.length===1){commitSketch(opts[0].poly);return}repairChoices=opts;$('repairCount').textContent=String(opts.length);$('repairOptions').innerHTML=opts.map((o,j)=>'<button data-repair="'+j+'">'+repairThumbnail(o.poly)+o.label+'<br><small>'+Number((polyArea(o.poly)/10000).toFixed(2))+' m²</small></button>').join('');$('repairDialog').hidden=false;$('wizardNext').disabled=true}
+function insertPoint(){if(editPick?.kind!=='edge')return;try{let i=editPick.i,a=editPoly[i],b=editPoly[(i+1)%editPoly.length];if(len2(sub2(b,a))<2)throw Error('Duvar yeni nokta için çok kısa.');let q=cloneSketch();q.splice(i+1,0,scale2(add2(a,b),.5));commitSketch(q,{kind:'corner',i:i+1})}catch(e){$('wizardError').textContent=e.message}}
+function renderPointFields(){let corner=editPick?.kind==='corner',show=corner&&!editMode;$('sketchPoint').hidden=!show;if(!show)return;let i=editPick.i,p=editPoly[i],prev=editPoly[(i+editPoly.length-1)%editPoly.length],next=editPoly[(i+1)%editPoly.length],fmt=v=>Number(v.toFixed(2));$('pointTitle').textContent='Seçili nokta '+(i+1);$('pointX').value=String(fmt(p[0]));$('pointY').value=String(fmt(p[1]));$('pointLengths').textContent='Bağlı duvarlar: '+fmt(len2(sub2(p,prev)))+' cm / '+fmt(len2(sub2(next,p)))+' cm';$('pointDelete').disabled=editPoly.length<=3}
+function renderEditor(){$('sketchDrawer').hidden=!sketchDrawerOpen;$('sketchTools').classList.toggle('active',sketchDrawerOpen);$('sketchTools').setAttribute('aria-expanded',String(sketchDrawerOpen));let edge=editPick?.kind==='edge',corner=editPick?.kind==='corner';$('editSelection').textContent=edge?'Duvar seçildi · '+len2(sub2(editPoly[(editPick.i+1)%editPoly.length],editPoly[editPick.i])).toFixed(1)+' cm':corner?'Noktayı sürükle veya konumunu gir. Bağlı duvarlar birlikte değişir.':'Sarı noktaları sürükle. Yeni girinti/çıkıntı için duvara dokun.';for(let [id,mode] of [['editRecess','recess'],['editOut','out'],['editAngle','angle']]){$(id).disabled=mode==='angle'?!corner:!edge;$(id).classList.toggle('active',editMode===mode)}$('editFields').hidden=!editMode;$('editOffsetLabel').hidden=editMode==='angle';$('editWidthLabel').firstChild.textContent=editMode==='angle'?'Önceki duvardan (cm)':'Genişlik (cm)';$('editDepthLabel').firstChild.textContent=editMode==='angle'?'Sonraki duvardan (cm)':'Derinlik (cm)';$('editDetail').textContent=editMode==='angle'?'Köşenin iki yanından kesilecek mesafeler.':editMode==='out'?'Odayı dışarı doğru genişlet.':'Oda içine giren bölüm; kullanılabilir alan azalır.';$('editUndo').disabled=!editHistory.length;$('editRedo').disabled=!editRedoStack.length;$('editReset').disabled=!sketchChanged;$('pointInsert').disabled=!edge||!!editMode;$('sketchDelete').disabled=(!edge&&!corner)||editPoly.length<=3||!!editMode;$('sketchDelete').textContent=edge?'Çizgiyi sil':corner?'Noktayı sil':'Sil';renderPointFields();renderFeatures();editPreview=null;$('editApply').disabled=true;if(editMode){try{editPreview=editCandidate();$('editApply').disabled=false}catch(e){$('wizardError').textContent=e.message}}}
+function showWelcome(){closeProjectMenu();cancelTransform();transformMode=null;propertyOpen=false;if(currentView==='create')showView('3d');document.body.classList.toggle('focus-mode',false);updateExpand();$('welcomeContinue').hidden=!P.some(p=>state[p].length);$('appWorkspace').hidden=true;$('welcome').hidden=false;updateGuideHint()}
+function showWorkspace(){$('welcome').hidden=true;$('appWorkspace').hidden=false;redraw();updateGuideHint()}
+setupSelections();bindInterior();bindPresentation();
+function openWizard(){editGraph=featurePreview=featureTool=featureDrag=null;resetSelections();syncVisualViewport();$('wizardBody').scrollTop=0;sketchDrawerOpen=false;wizardReturn=$('welcome').hidden?'workspace':'welcome';wizardPage=1;wizardShape='rect';editPoly=null;editSpecKey='';editHistory=[];editRedoStack=[];sketchChanged=false;editDrag=null;editPick=null;editMode=null;editPreview=null;$('wizard').hidden=false;document.body.classList.add('wizard-open');$('welcome').setAttribute('inert','');$('appWorkspace').setAttribute('inert','');renderWizard()}
+function closeWizard(){featureDrag=featurePreview=featureTool=null;closeRepair();if(editDrag)endSketchDrag(false);setSketchFullscreen(false);sketchDrawerOpen=false;$('wizard').hidden=true;document.body.classList.remove('wizard-open');$('welcome').removeAttribute('inert');$('appWorkspace').removeAttribute('inert')}
+function chooseRoomShape(shape){wizardShape=shape;renderWizard()}
+function setSketchFullscreen(on){$('wizard').classList.toggle('sketch-full',on);$('sketchHeading').hidden=!on;document.documentElement?.classList.toggle('sketch-lock',on);document.body.classList.toggle('sketch-lock',on);if(on&&!sketchLocked){sketchScrollY=window.scrollY||0;sketchLocked=true;$('wizard').scrollTop=0}else if(!on&&sketchLocked){sketchLocked=false;window.scrollTo?.(0,sketchScrollY)}}
+function sketchViewport(){let r=$('wizardPreview').getBoundingClientRect?.();let w=r?.width||420,h=r?.height||250;return {w:Math.max(100,w),h:Math.max(100,h)}}
+function previewRoom(spec){let poly=wizardPage===3&&editPoly?editPoly:spec.poly,preview=wizardPage===3?editPreview:null,all=preview?[...poly,...preview]:poly,xmin=Math.min(...all.map(p=>p[0])),xmax=Math.max(...all.map(p=>p[0])),ymin=Math.min(...all.map(p=>p[1])),ymax=Math.max(...all.map(p=>p[1])),size=editDrag?editDrag.screen:sketchViewport(),vw=size.w,vh=size.h,ox=vw/2,oy=vh/2,k=editDrag?editDrag.screen.k:Math.min(Math.max(30,vw-60)/(xmax-xmin),Math.max(30,vh-58)/(ymax-ymin)),cx=editDrag?editDrag.screen.cx:(xmin+xmax)/2,cy=editDrag?editDrag.screen.cy:(ymin+ymax)/2,X=x=>ox+(x-cx)*k,Y=y=>oy-(y-cy)*k;editScreen={k,cx,cy,w:vw,h:vh,ox,oy};$('wizardPreview').setAttribute('viewBox','0 0 '+vw+' '+vh);let path=q=>'M'+q.map(p=>X(p[0])+' '+Y(p[1])).join('L')+'Z',s='<path d="'+path(poly)+'" fill="#527e70" stroke="#c3dec8" stroke-width="4" stroke-linejoin="round"/>';if(preview)s+='<path d="'+path(preview)+'" fill="#527e70" fill-opacity=".8" stroke="#ffbf69" stroke-width="3" stroke-dasharray="5 3"/>';if(wizardPage===3){let highlights='',hits='',corners='';for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],d='M'+X(a[0])+' '+Y(a[1])+'L'+X(b[0])+' '+Y(b[1]),sel=editPick?.kind==='edge'&&editPick.i===i,snapped=editDrag&&!editDrag.cleaned&&Object.values(editDrag.snapAxes).some(j=>(i===editDrag.index&&(i+1)%poly.length===j)||(i===j&&(i+1)%poly.length===editDrag.index));s+='<path d="'+d+'" style="stroke:#c3dec8;stroke-width:3;fill:none;pointer-events:none"/>';hits+='<path class="room-edge" data-edge="'+i+'" d="'+d+'" style="stroke:transparent;stroke-width:24;fill:none;pointer-events:stroke"/>';if(sel||snapped)highlights+='<path data-highlight="'+i+'" '+(snapped&&editDrag.flash?'class="snap-flash" ':'')+'d="'+d+'" style="stroke:'+(snapped?'#64d9ff':'#ffbf69')+';stroke-width:'+(snapped?5:6)+';stroke-linecap:round;fill:none;pointer-events:none"/>';if(len2(sub2(b,a))*k>45)s+='<text pointer-events="none" x="'+((X(a[0])+X(b[0]))/2-(b[1]-a[1])/len2(sub2(b,a))*12)+'" y="'+((Y(a[1])+Y(b[1]))/2-(b[0]-a[0])/len2(sub2(b,a))*12+3)+'" font-size="10" fill="#f5f4df" text-anchor="middle">'+Number(len2(sub2(b,a)).toFixed(1))+'</text>'}for(let i=0;i<poly.length;i++){let a=poly[i],sel=editPick?.kind==='corner'&&editPick.i===i;corners+='<circle class="room-corner" data-corner="'+i+'" cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="13" style="fill:transparent" stroke="transparent"/><circle pointer-events="none" cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="'+(sel?7:5)+'" style="fill:'+(sel?'#fff0be':'#ffbf69')+'"/>'}s+=highlights+hits+corners;
+const graph=featurePreview||(editGraph&&preview?remapGraph(poly,preview,editGraph):editGraph);
+if(graph && (!preview||preview.length===graph.walls.length)){
+  const q=preview||poly;
+  s+=featureSymbols(q,graph,spec,X,Y,k,featureDrag?.e.id||editPick?.id);
+  if(sketchDrawerOpen && editPick?.kind==='feature' && vh>240)q.forEach((p,i)=>{
+    const f=wallFrame(q,i),m=f.at(f.L/2,28/k);if(f.L*k<60)return;
+    s+='<text text-anchor="middle" fill="#fff" x="'+X(m[0])+'" y="'+Y(m[1])+'">D'+(i+1)+'</text>';
+  });
+}}s+='<text x="'+ox+'" y="16" text-anchor="middle" font-size="12" fill="#dcebd9">'+Number((xmax-xmin).toFixed(1))+' cm</text><text x="14" y="'+oy+'" transform="rotate(-90 14 '+oy+')" text-anchor="middle" font-size="12" fill="#dcebd9">'+Number((ymax-ymin).toFixed(1))+' cm</text><text x="'+ox+'" y="'+(vh-8)+'" text-anchor="middle" font-size="11" fill="#c3d8ce">İç ölçüler · üst görünüş</text>';$('wizardPreview').innerHTML=s;$('wizardSummary').textContent=((preview?polyArea(preview):spec.area)/10000).toLocaleString('tr-TR',{maximumFractionDigits:2})+' m² '+(preview?'önizleme':'zemin')+' · '+spec.H+' cm yükseklik · '+spec.T+' cm duvar'}
+bindWizard();
+for(let [id,mode] of [['editRecess','recess'],['editOut','out'],['editAngle','angle']])$(id).onclick=()=>chooseEditTool(mode);$('editApply').onclick=applyEdit;$('editCancel').onclick=()=>{editMode=null;editPreview=null;renderWizard()};bindHistoryButton($('editUndo'),undoEdit);bindHistoryButton($('editRedo'),redoEdit);$('pointApply').onclick=applyPoint;$('pointDelete').onclick=deletePoint;$('pointInsert').onclick=insertPoint;$('editReset').onclick=resetEditor;for(let id of ['editWidth','editDepth','editOffset'])$(id).oninput=renderWizard;
+function sketchClient(e,screen){let rect=editDrag?.rect||$('wizardPreview').getBoundingClientRect(),scale=Math.min(rect.width/screen.w,rect.height/screen.h);return [(e.clientX-rect.left-(rect.width-screen.w*scale)/2-screen.ox*scale)/(scale*screen.k)+screen.cx,screen.cy-(e.clientY-rect.top-(rect.height-screen.h*scale)/2-screen.oy*scale)/(scale*screen.k)]}
+function sketchPointerDown(e){if(featureDrag||featureTool)return;if(wizardPage!==3||editDrag||repairChoices.length)return;let c=e.target?.dataset?.corner,i=e.target?.dataset?.edge;if(c===undefined&&i===undefined)return;e.preventDefault();sketchDrawerOpen=false;editPick=c!==undefined?{kind:'corner',i:+c}:{kind:'edge',i:+i};editMode=null;editPreview=null;if(c!==undefined){let screen={...editScreen},start=sketchClient(e,screen);editDrag={pointer:e.pointerId,index:+c,screen,rect:$('wizardPreview').getBoundingClientRect(),start,original:cloneSketch(),moved:false,snapAxes:{},snapKey:'',flash:false,cleaned:false};try{$('wizardPreview').setPointerCapture(e.pointerId)}catch(_){}}renderWizard()}
+function sketchPointerMove(e){let d=editDrag;if(!d||e.pointerId!==d.pointer)return;e.preventDefault();let p=sketchClient(e,d.screen),delta=sub2(p,d.start),origin=d.original[d.index];if(!d.moved&&len2(delta)*d.screen.k<2)return;d.moved=true;let x=Math.round((origin[0]+delta[0])*10)/10,y=Math.round((origin[1]+delta[1])*10)/10;try{let snap=orthogonalCandidate(d.original,d.index,x,y,d.screen.k,d.snapAxes),m;try{m=movedSketch(d.index,...snap.p,d.original)}catch(e){if(!Object.keys(snap.axes).length)throw e;m=movedSketch(d.index,x,y,d.original);snap.axes={}}let key=JSON.stringify(snap.axes);d.flash=key!==d.snapKey&&Object.keys(snap.axes).length>0;d.snapKey=key;d.snapAxes=snap.axes;d.cleaned=m.cleaned;editPoly=m.poly;editPick=m.cleaned?null:{kind:'corner',i:d.index};updateSketchChanged();$('wizardError').textContent=m.cleaned?'Çakışan kenarlar birleştirildi.':Object.keys(snap.axes).length?'Yatay / dikey hizalama':'';previewRoom(readRoomSpec());renderPointFields()}catch(err){$('wizardError').textContent=err.message||'Bu konum geçerli değil.'}}
+function endSketchDrag(commit){let d=editDrag;if(!d)return;editDrag=null;if(!commit){editPoly=d.original;editPick={kind:'corner',i:d.index}}else if(d.moved){let old=editGraph;editGraph=remapGraph(d.original,editPoly,old);pushSketch(d.original,old)};updateSketchChanged();renderWizard()}
+$('sketchDelete').onclick=deleteSelection;$('repairCancel').onclick=closeRepair;$('repairOptions').addEventListener('click',e=>{let b=e.target.closest?.('[data-repair]');if(b)chooseRepair(+b.dataset.repair)});$('sketchTools').onclick=()=>{if(editDrag||featureDrag)return;featureTool=null;sketchDrawerOpen=!sketchDrawerOpen;renderEditor();previewRoom(readRoomSpec())};$('sketchDrawerClose').onclick=()=>{sketchDrawerOpen=false;editMode=null;editPreview=null;renderWizard()};
+const sketchSvg=$('wizardPreview');bindFeatures();
+function touchAsPointer(e,t){return {target:e.target,pointerId:t.identifier,clientX:t.clientX,clientY:t.clientY,preventDefault:()=>{if(e.cancelable)e.preventDefault()}}}
+if('PointerEvent' in window){sketchSvg.addEventListener('pointerdown',sketchPointerDown);sketchSvg.addEventListener('pointermove',sketchPointerMove);sketchSvg.addEventListener('pointerup',e=>{if(editDrag?.pointer===e.pointerId)endSketchDrag(true)});for(let event of ['pointercancel','lostpointercapture'])sketchSvg.addEventListener(event,e=>{if(editDrag?.pointer===e.pointerId)endSketchDrag(false)})}else{
+sketchSvg.addEventListener('touchstart',e=>{if(wizardPage===3&&e.changedTouches.length)sketchPointerDown(touchAsPointer(e,e.changedTouches[0]))},{passive:false});
+sketchSvg.addEventListener('touchmove',e=>{if(!editDrag)return;let t=Array.from(e.changedTouches).find(t=>t.identifier===editDrag.pointer);if(t)sketchPointerMove(touchAsPointer(e,t))},{passive:false});
+for(let type of ['touchend','touchcancel'])sketchSvg.addEventListener(type,e=>{if(editDrag&&Array.from(e.changedTouches).some(t=>t.identifier===editDrag.pointer))endSketchDrag(type==='touchend')},{passive:false});
+sketchSvg.addEventListener('click',e=>{if(!editDrag&&wizardPage===3&&e.target?.dataset?.edge!==undefined)sketchPointerDown(e)});
+}
+function syncVisualViewport(){
+  const root=document.documentElement,v=window.visualViewport;
+  const layout=root.clientHeight||window.innerHeight||v?.height;
+  if(!layout)return;
+  const height=Math.min(layout,Math.round(v?.height||layout));
+  // During rotation iOS can report a previous offset with the new height.
+  const top=Math.max(0,Math.min(layout-height,Math.round(v?.offsetTop||0)));
+  root.style.setProperty('--rs-vheight',height+'px');
+  root.style.setProperty('--rs-vtop',top+'px');
+}
+function viewportChanged(){
+  syncVisualViewport();
+  if((wizardPage===2||wizardPage===3)&&!$('wizard').hidden&&!editDrag){
+    try{previewRoom(readRoomSpec())}catch(_){}
+  }
+}
+let rotationTimer;
+window.addEventListener('orientationchange',()=>{
+  requestAnimationFrame(viewportChanged);
+  clearTimeout(rotationTimer);
+  rotationTimer=setTimeout(viewportChanged,350);
+});
+window.addEventListener('pageshow',viewportChanged);
+syncVisualViewport();window.visualViewport?.addEventListener('resize',viewportChanged);window.visualViewport?.addEventListener('scroll',viewportChanged);
+window.addEventListener('resize',viewportChanged);
+if(window.ResizeObserver)new ResizeObserver(viewportChanged).observe(sketchSvg);
+
+// V0.35 isolated onboarding and contextual demonstration.
+const INTRO_KEY='rsPreview4512.intro.v1.hide',GUIDE_KEY='rsPreview4512.discover.v1.seen';
+function preferenceGet(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function preferenceSet(k,v){try{localStorage.setItem(k,v)}catch(_){}}
+let guideSeen={};try{let q=JSON.parse(preferenceGet(GUIDE_KEY)||'{}');if(q&&typeof q==='object'&&!Array.isArray(q))guideSeen=q}catch(_){}
+let guideContext='home',guideIndex=0,guideRunning=false,guideFrame=0,guideElapsed=0,guideLast=null,guideReturnFocus=null,introReturnFocus=null,guideLocks=[],introLocks=[];
+const GUIDE_DURATION=4200;
+const guideLessons={
+home:[['Oda türünü seç','Odanın türü eşya seçimlerini sınırlamaz.','shape'],['Gerçek ölçülerini gir','Genişlik, uzunluk, tavan yüksekliği ve duvar kalınlığını santimetre olarak gir.','measure'],['Her köşeyi şekillendir','Girinti ekle ve sarı noktaları sürükleyerek gerçek oda sınırını oluştur.','drag'],['Eşya listeni hazırla','Model 01 ekranında Mobilyalar ve eşyalar ile listeni oluştur.','orbit']],
+shape:[['Oda türü','Bir oda seç veya Serbest tasarım ile başla. Her odada tüm eşyaları seçebilirsin.','shape']],
+measure:[['İç ölçüleri kullan','Duvarların iç yüzeyleri arasındaki genişliği ve uzunluğu ölç.','measure'],['Yükseklik ve kalınlık','Tavan yüksekliği duvar boyunu belirler. Kalınlık dışa eklenir.','height'],['Zemin alanını kontrol et','Önizlemede net zemin alanı hesaplanır; girintili odalarda girinti ölçülerini de gir.','area']],
+sketch:[['Noktayı sürükle','Sarı köşeyi tut ve hareket ettir. Komşu duvarlar birlikte değişir.','drag'],['Yatay ve dikey hizala','Tam yatay veya dikey hizalamaya yaklaştığında çizgi açık maviyle vurgulanır.','snap'],['Girinti ve çıkıntı ekle','Bir duvara dokun, Araçlar menüsünden bir şekil seç ve ölçülerini gir.','notch'],['Yeni nokta oluştur','Duvarı seçip + Nokta düğmesine bas; oluşan noktayı istediğin yöne taşı.','insert'],['Sil ve birleştir','Nokta ya da çizgiyi seçip Sil’e bas. Birden çok geçerli sonuç varsa önizlemelerden seç.','repair'],['Geri al ve yinele','Geri al ve Yinele ile adımlar arasında geçiş yap. Plan otomatik ortalanır.','undo']],
+workspace:[['3D modeli incele','Sürükleyerek bakış açısını değiştir. İki parmakla yakınlaştır veya kaydır.','orbit'],['Eşya listeni oluştur','Mobilyalar ve eşyalar ile önerileri veya tüm seçenekleri gör.','save'],['Planına geri dön','Odayı tekrar düzenle ile köşeleri ve duvarları düzenle.','drag']],
+plan:[['Ölçülü 2D plan','Kuş bakışı plan, mevcut duvarları ve ölçüleri gösterir.','measure'],['3D görünüme dön','3D Görünüm düğmesiyle odanı farklı açılardan inceleyebilirsin.','orbit']],
+create:[['İki noktayla duvar ekle','Oluştur görünümünde başlangıç ve bitiş noktalarını belirle.','insert'],['Ölçüleri kontrol et','Noktaların koordinatlarını, duvar yüksekliği ve kalınlığını gir; Duvarı oluştur ile onayla.','measure']]
+};
+function guideGrid(){let s='';for(let i=0;i<=320;i+=20)s+='<path d="M'+i+' 0V220" stroke="#39564e" stroke-width=".6"/>';for(let i=0;i<=220;i+=20)s+='<path d="M0 '+i+'H320" stroke="#39564e" stroke-width=".6"/>';return s}
+function guidePlan(points,active=-1,highlight=-1){let s='<polygon points="'+points.map(p=>p.join(',')).join(' ')+'" fill="#527e70" stroke="#c3dec8" stroke-width="3" stroke-linejoin="round"/>';if(highlight>=0){let a=points[highlight],b=points[(highlight+1)%points.length];s+='<path d="M'+a.join(' ')+'L'+b.join(' ')+'" stroke="#64d9ff" stroke-width="5"/>'}return s+points.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===active?7:4)+'" style="fill:'+(i===active?'#fff0be':'#ffbf69')+'"/>').join('')}
+function guideLabel(x,y,t,anchor='middle'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="12" fill="#dcebd9">'+t+'</text>'}
+function guideHand(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="#ffe09b" stroke-width="2" opacity=".85"/><circle cx="'+x+'" cy="'+y+'" r="3" style="fill:#ffe09b"/>'}
+function guideIso(t,kind='orbit'){let a=(t-.5)*.65,cs=Math.cos(a),sn=Math.sin(a),P=(x,y,z)=>[160+(x*cs-y*sn)*.62-y*.30,147+(x*sn+y*cs)*.30+x*.14-z*.65],path=pts=>pts.map(p=>P(...p).map(n=>n.toFixed(2)).join(',')).join(' '),face=(pts,fill,stroke='#c3dec8')=>'<polygon points="'+path(pts)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.4"/>';let A=[-105,-65,0],B=[105,-65,0],C=[105,65,0],D=[-105,65,0],top=p=>[p[0],p[1],95],s=face([A,B,C,D],'#527e70');for(let i=-80;i<105;i+=25)s+='<polyline points="'+path([[i,-65,0],[i,65,0]])+'" fill="none" stroke="#a3c5ad" opacity=".4"/>';for(let i=-40;i<65;i+=25)s+='<polyline points="'+path([[-105,i,0],[105,i,0]])+'" fill="none" stroke="#a3c5ad" opacity=".4"/>';s+=face([A,B,top(B),top(A)],kind==='select'?'#d39351':'#739c86')+face([A,D,top(D),top(A)],'#41685b');let shift=kind==='move'?t*25:0;s+=face([[105+shift,-65,0],[105+shift,65,0],[105+shift,65,30],[105+shift,-65,30]],kind==='move'?'#d39351':'#628c79')+face([D,C,[105,65,22],[-105,65,22]],'#83a993');if(kind==='select')s+=guideHand(...P(0,-65,55));if(kind==='move')s+='<path d="M235 170H277l-9 -6m9 6l-9 6" stroke="#ffe09b" stroke-width="2" fill="none"/>';return s}
+function guideArt(kind,t){let rect=[[55,40],[265,40],[265,180],[55,180]],notch=[[55,40],[125,40],[125,83],[190,83],[190,40],[265,40],[265,180],[55,180]],s=guideGrid(),e=t*t*(3-2*t);if(kind==='orbit'||kind==='select'||kind==='move')return s+guideIso(e,kind);
+if(kind==='shape'||kind==='shapes'){let shapes=[[[20,65],[94,65],[94,140],[20,140]],[[122,65],[158,65],[158,102],[196,102],[196,140],[122,140]],[[224,65],[247,65],[247,101],[275,101],[275,65],[300,65],[300,140],[224,140]]],idx=kind==='shape'?0:Math.min(2,Math.floor(t*3));for(let i=0;i<3;i++){s+='<polygon points="'+shapes[i].map(p=>p.join(',')).join(' ')+'" fill="'+(i===idx?'#527e70':'#38534b')+'" stroke="'+(i===idx?'#c3dec8':'#789b85')+'" stroke-width="'+(i===idx?3:2)+'"/>'+guideLabel(57+i*102,158,['Dikdörtgen','L','U'][i])}return s+guideHand(57+102*idx,104)}
+if(kind==='measure'||kind==='area'){s+=guidePlan(rect)+'<path d="M55 27H265M55 22V32M265 22V32M40 40V180M35 40H45M35 180H45" stroke="#dcebd9" fill="none"/>'+guideLabel(160,20,Math.round(300+100*e)+' cm')+'<text x="28" y="110" transform="rotate(-90 28 110)" text-anchor="middle" fill="#dcebd9" font-size="12">500 cm</text>'+guideLabel(160,115,(15+5*e).toFixed(1).replace('.',',')+' m²');return s}
+if(kind==='height')return s+guideIso(.5)+guideLabel(160,205,'280 cm yükseklik · 10 cm duvar');
+if(kind==='drag'){let q=notch.map(p=>p.slice());q[2]=[125+25*e,83+27*e];return s+guidePlan(q,2)+guideHand(...q[2])}
+if(kind==='snap'){let q=notch.map(p=>p.slice());q[2]=[125,83+25*(1-e)];let locked=t>.83;if(locked)q[2][1]=83;return s+guidePlan(q,2,locked?2:-1)+guideHand(...q[2])+(locked?guideLabel(158,104,'Hizalandı'): '')}
+if(kind==='notch'){let q=notch.map(p=>p.slice());q[2][1]=q[3][1]=40+43*e;return s+guidePlan(q,2)+guideHand(...q[2])}
+if(kind==='insert'){let q=[[55,40],[160,40-22*e],[265,40],[265,180],[55,180]];return s+guidePlan(q,1)+guideHand(...q[1])}
+if(kind==='repair'){let q=t<.5?notch:rect;return s+guidePlan(q)+(t<.5?'<path d="M125 83H190" stroke="#ff9e94" stroke-width="6"/>':guideLabel(160,115,'Geçerli birleşim'))}
+if(kind==='undo')return s+guidePlan(t<.5?notch:rect)+guideLabel(160,207,t<.5?'↶ Geri al':'↷ Yinele');
+if(kind==='save')return s+guideIso(.5)+guideLabel(160,207,'Kaydet · Aç · Otomatik kayıt');return s+guidePlan(rect)}
+function lockGuide(ids){let locked=[];for(let id of ids){let el=$(id);if(el&&!el.hasAttribute?.('inert')){el.setAttribute('inert','');locked.push(el)}}return locked}
+function unlockGuide(locked){for(let el of locked)el.removeAttribute('inert')}
+function showIntro(){if(!$('intro').hidden)return;introReturnFocus=document.activeElement;introLocks=lockGuide(['appHeader','welcome','appWorkspace','wizard']);$('introNever').checked=preferenceGet(INTRO_KEY)==='1';$('intro').hidden=false;document.body.classList.add('guide-lock');$('introStart').focus?.()}
+function closeIntro(){if($('intro').hidden)return;preferenceSet(INTRO_KEY,$('introNever').checked?'1':'0');$('intro').hidden=true;unlockGuide(introLocks);introLocks=[];document.body.classList.remove('guide-lock');introReturnFocus?.focus?.()}
+function currentGuide(){return !$('wizard').hidden?['','shape','measure','sketch','workspace'][wizardPage]:!$('welcome').hidden?'home':currentView==='create'?'create':currentView==='plan'?'plan':'workspace'}
+function updateGuideHint(){let key=currentGuide(),fresh=!guideSeen[key];$('wizardDiscover').textContent='✦ Discover'+(key!=='home'&&fresh?' ·':'');$('workspaceDiscover').textContent='✦ Discover'+(!guideSeen.workspace?' ·':'');$('welcomeGuideHint').textContent=guideSeen.home?'Rehberi istediğin zaman yeniden izle.':'İlk kez mi buradasın? Kısa gösterimlerle keşfet.'}
+function renderGuide(){let lessons=guideLessons[guideContext],l=lessons[guideIndex];$('guideCount').textContent=(guideIndex+1)+' / '+lessons.length;$('guideTopic').textContent=l[0];$('guideText').textContent=l[1];$('guideDots').innerHTML=lessons.map((_,i)=>'<span class="'+(i===guideIndex?'active':'')+'"></span>').join('');$('guidePrev').disabled=guideIndex===0;$('guideNext').textContent=guideIndex===lessons.length-1?'Bitir':'İleri';$('guidePlay').textContent=guideRunning?'Duraklat':'Oynat';$('guideScene').innerHTML=guideArt(l[2],Math.min(1,guideElapsed/2500))}
+function guideTick(time){guideFrame=0;if(!guideRunning||$('discover').hidden)return;if(guideLast!==null)guideElapsed+=Math.min(100,time-guideLast);guideLast=time;if(guideElapsed>=GUIDE_DURATION){if(guideIndex===guideLessons[guideContext].length-1){guideRunning=false;guideElapsed=GUIDE_DURATION;guideLast=null;renderGuide();return}guideIndex++;guideElapsed=0;renderGuide()}else $('guideScene').innerHTML=guideArt(guideLessons[guideContext][guideIndex][2],Math.min(1,guideElapsed/2500));guideFrame=requestAnimationFrame(guideTick)}
+function stopGuide(){guideRunning=false;if(guideFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(guideFrame);guideFrame=0;guideLast=null}
+function playGuide(){if($('discover').hidden)return;if(guideElapsed>=GUIDE_DURATION){guideElapsed=0;if(guideIndex===guideLessons[guideContext].length-1)guideIndex=0}guideRunning=true;guideLast=null;renderGuide();if(!guideFrame)guideFrame=requestAnimationFrame(guideTick)}
+function openGuide(key=currentGuide()){if(!$('discover').hidden||editDrag||repairChoices.length)return;guideReturnFocus=document.activeElement;guideContext=guideLessons[key]?key:'home';guideIndex=0;guideElapsed=0;guideLast=null;guideSeen[guideContext]=true;preferenceSet(GUIDE_KEY,JSON.stringify(guideSeen));guideLocks=lockGuide(['appHeader','welcome','appWorkspace','wizard','intro']);$('discover').hidden=false;document.body.classList.add('guide-lock');let reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;guideRunning=false;renderGuide();if(!reduced)playGuide();$('guideClose').focus?.()}
+function closeGuide(){if($('discover').hidden)return;stopGuide();$('discover').hidden=true;unlockGuide(guideLocks);guideLocks=[];if($('intro').hidden)document.body.classList.remove('guide-lock');updateGuideHint();guideReturnFocus?.focus?.()}
+function stepGuide(delta){let n=guideLessons[guideContext].length;if(guideIndex+delta>=n){closeGuide();return}guideIndex=Math.max(0,guideIndex+delta);guideElapsed=0;guideLast=null;renderGuide()}
+$('introStart').onclick=closeIntro;$('introSkip').onclick=closeIntro;$('welcomeIntro').onclick=showIntro;$('welcomeDiscover').onclick=()=>openGuide('home');$('workspaceDiscover').onclick=()=>{closeProjectMenu();$('projectMenu').focus();openGuide(currentGuide())};$('wizardDiscover').onclick=()=>openGuide(currentGuide());$('guideClose').onclick=closeGuide;$('guidePrev').onclick=()=>stepGuide(-1);$('guideNext').onclick=()=>stepGuide(1);$('guidePlay').onclick=()=>{if(guideRunning){stopGuide();renderGuide()}else playGuide()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('discover').hidden){e.preventDefault();closeGuide()}else if(!$('intro').hidden){e.preventDefault();closeIntro()}}});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#projectMenu'))closeProjectMenu();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('projectMenuPanel').hidden){closeProjectMenu();$('projectMenu').focus()}
+});
+function closeProjectMenu(){$('projectMenuPanel').hidden=true;$('projectMenu').setAttribute('aria-expanded','false')}
+$('projectMenu').onclick=()=>{let p=$('projectMenuPanel');p.hidden=!p.hidden;$('projectMenu').setAttribute('aria-expanded',String(!p.hidden))};
+for(let [id,target] of [['menuSave','save'],['menuLoad','load']])$(id).onclick=()=>{closeProjectMenu();$(target).click()};
+initGL();
+$('clear').onclick=()=>{if(currentView==='create')return;if(P.some(p=>state[p].length)&&!confirm('Tüm model temizlensin mi?'))return;state={YZ:[],XZ:[],XY:[]};resetCamera();choose('YZ')};$('example').onclick=()=>{if(currentView==='create')return;if(P.some(p=>state[p].length)&&!confirm('Mevcut model örnek oda ile değiştirilsin mi?'))return;state={YZ:[{...def('YZ',0),length:250},{...def('YZ',1),offset:540,length:250}],XZ:[{...def('XZ',0),length:540},{...def('XZ',1),offset:250,length:540}],XY:[]};choose('YZ')};$('save').onclick=()=>downloadProject(projectFile(state),'roomstudio-preview-45.1.2.json');$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let d=JSON.parse(await $('file').files[0].text());let next=projectState(d);if(P.some(p=>state[p].length)&&!confirm('Mevcut model açılan proje ile değiştirilsin mi?'))return;if(currentView==='create')showView('3d');state=next;showWorkspace();choose('YZ')}catch(e){alert('Geçersiz proje')}finally{$('file').value=''}};$('addAngled').onclick=addAngled;controls();draw();showWelcome();if(preferenceGet(INTRO_KEY)!=='1')showIntro();if('serviceWorker'in navigator){
+let hadController=!!navigator.serviceWorker.controller;
+function signalUpdate(){$('updateNotice').hidden=false}
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)signalUpdate();hadController=true});
+$('updateLater').onclick=()=>{$('updateNotice').hidden=true};
+$('updateApply').onclick=async()=>{if(!$('wizard').hidden||!$('intro').hidden||!$('discover').hidden||editDrag||transformDrag||currentView==='create'){alert('Önce açık düzenlemeyi tamamla veya iptal et.');return}await writes;
+  // A lock may have delayed this click. Check the editing state again.
+  if(!$('wizard').hidden||!$('intro').hidden||!$('discover').hidden||editDrag||transformDrag||currentView==='create')return;
+  if(saveProblem||pendingWrites||JSON.stringify(state)!==savedModel){
+    alert('Önce projeni indir ve kayıt sorununu çöz.');return;
+  }
+  location.reload();
+};
+navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)reg.update().catch(error=>console.warn('Güncelleme denetlenemedi',error));
+  });
+}).catch(error=>console.warn('Çevrimdışı kurulum başarısız',error));
+}
+</script></html>
